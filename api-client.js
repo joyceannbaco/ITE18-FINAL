@@ -1,0 +1,104 @@
+(function (global) {
+  'use strict';
+
+  const config = global.PAWCARE_CONFIG || {};
+  const baseUrl = String(config.apiBaseUrl || '').trim().replace(/\/+$/, '');
+  const prefix = ('/' + String(config.apiPrefix || '/api/v1').replace(/^\/+|\/+$/g, ''));
+  const tokenKey = 'pawcare-api-access-token';
+
+  function isConfigured() {
+    return Boolean(baseUrl);
+  }
+
+  function getToken() {
+    try {
+      return sessionStorage.getItem(tokenKey) || localStorage.getItem(tokenKey) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function storeToken(token, remember) {
+    clearToken();
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem(tokenKey, token);
+  }
+
+  function clearToken() {
+    try {
+      sessionStorage.removeItem(tokenKey);
+      localStorage.removeItem(tokenKey);
+    } catch (_) {}
+  }
+
+  async function request(path, options) {
+    if (!isConfigured()) {
+      throw new Error('PawCare API is not configured. Set apiBaseUrl in api-config.js.');
+    }
+
+    const normalizedPath = String(path || '').replace(/^\/+/, '');
+    const url = baseUrl + prefix + (normalizedPath ? '/' + normalizedPath : '');
+    const headers = new Headers(options && options.headers ? options.headers : {});
+    const token = getToken();
+    if (token) headers.set('Authorization', 'Bearer ' + token);
+
+    const hasBody = options && options.body !== undefined && options.body !== null;
+    if (hasBody && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+
+    let response;
+    try {
+      response = await fetch(url, {
+        ...options,
+        headers,
+        body: hasBody && typeof options.body !== 'string' && !(options.body instanceof FormData)
+          ? JSON.stringify(options.body)
+          : options && options.body,
+      });
+    } catch (error) {
+      throw new Error('Could not reach the PawCare API. Check the API URL, server status, and CORS settings.');
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    const payload = contentType.includes('application/json')
+      ? await response.json().catch(() => null)
+      : await response.text().catch(() => '');
+
+    if (!response.ok) {
+      const message = Array.isArray(payload && payload.message)
+        ? payload.message.join('; ')
+        : payload && payload.message
+          ? payload.message
+          : 'API request failed (' + response.status + ').';
+      if (response.status === 401) clearToken();
+      const error = new Error(message);
+      error.status = response.status;
+      error.payload = payload;
+      throw error;
+    }
+
+    return payload;
+  }
+
+  async function login(email, password, remember) {
+    const result = await request('auth/login', {
+      method: 'POST',
+      body: { email: String(email || '').trim().toLowerCase(), password },
+    });
+    if (!result || typeof result.access_token !== 'string' || !result.access_token) {
+      throw new Error('The API login response did not include access_token.');
+    }
+    storeToken(result.access_token, Boolean(remember));
+    return request('auth/me');
+  }
+
+  global.PawCareApi = Object.freeze({
+    isConfigured,
+    request,
+    login,
+    getProfile: function () { return request('auth/me'); },
+    logout: clearToken,
+    getToken,
+  });
+})(window);
