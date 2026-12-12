@@ -1,4 +1,8 @@
 (function(){
+  const grantKey='pawcare-pharmacy-grant';
+  let grantTime=0;
+  try{grantTime=Number(sessionStorage.getItem(grantKey)||0);}catch(_){}
+  if(!grantTime||Date.now()-grantTime>5*60*1000){try{sessionStorage.removeItem(grantKey);}catch(_){}window.location.replace('../Front%20Desk/index.html');return;}
   const STORAGE_KEY='pawcare-medicine-inventory';
   const seed=[
     {id:'MED-1001',name:'Amoxicillin 500 mg',category:'Antibiotic',stock:120,unit:'capsules',expiry:'2026-12-20',dateAdded:'2026-10-14',supplier:'PawCare Supply'},
@@ -41,6 +45,6 @@
   document.addEventListener('input',event=>{if(event.target.id==='medicineSearch'){search=event.target.value;const pos=event.target.selectionStart;page.innerHTML=inventoryPage();const field=document.getElementById('medicineSearch');field.focus();field.setSelectionRange(pos,pos);}});
   document.addEventListener('change',event=>{if(event.target.id==='medicineFilter'){filter=event.target.value;render();}});
   document.addEventListener('submit',event=>{if(event.target.id!=='medicineForm')return;event.preventDefault();const data=new FormData(event.target),existing=medicines.find(m=>m.id===editingId);const record={id:existing?.id||'MED-'+Date.now().toString().slice(-7),name:data.get('name').trim(),category:data.get('category'),stock:Number(data.get('stock')),unit:data.get('unit'),expiry:data.get('expiry'),dateAdded:data.get('dateAdded'),supplier:data.get('supplier').trim()};if(existing)medicines=medicines.map(m=>m.id===editingId?record:m);else medicines.unshift(record);persist();editingId='';currentPage='inventory';filter='All medicines';render();toast(existing?'Medicine details updated.':'New medicine added to inventory.');});
-  document.getElementById('pharmacyLogout').addEventListener('click',()=>{window.location.href='../Front Desk/index.html';});
+  document.getElementById('pharmacyLogout').addEventListener('click',()=>{try{sessionStorage.removeItem(grantKey);}catch(_){}window.location.href='../Front%20Desk/index.html';});
   const nowDate=new Date();document.getElementById('pharmacyToday').textContent=nowDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});render();
 })();

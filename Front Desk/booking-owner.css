@@ -128,3 +128,6 @@ body.dark-mode .owner-tools-dropdown .profile-view-option:hover{background:#2231
 .owners-list.owner-view-small .owner-card .owner-contact,.owners-list.owner-view-small .owner-card .owner-pets{font-size:11px;overflow-wrap:anywhere}
 .owners-list.owner-view-small .owner-card .owner-right>b{right:0}
 @media(max-width:850px){.owners-list.owner-view-large,.owners-list.owner-view-medium,.owners-list.owner-view-small{grid-template-columns:1fr}}
+
+.booking-day.past{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;cursor:not-allowed}
+body.dark-mode .booking-day.past{background:#252a31;color:#7e8792;border-color:#343b45}
