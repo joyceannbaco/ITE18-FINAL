@@ -1,6 +1,13 @@
 # PawCare front-end/backend integration checklist
 
-The front end lives in `front end/`. The NestJS API is a separate project. The front end now has a configurable API client in `api-config.js` and `api-client.js`; its base URL is blank by default, so existing demo behavior remains the default.
+The front end lives in `front end/`. The NestJS API is a separate project. The shared API client in `api-config.js` and `api-client.js` now selects `http://localhost:3000` for local development and `https://vet-clinic-management-system.onrender.com` on hosted pages. It adds `/api/v1`, sends JSON, and attaches the bearer token after login. Existing portal data flows have not been switched wholesale to the API: the current backend contract is missing ownership-scoped reads and several operations required by the UI. Do not treat local demo records as backend data.
+
+## Front-end connection status
+
+- API origin selection, `/api/v1` prefix, JSON requests, bearer token storage, login (`POST /auth/login` followed by `GET /auth/me`), health check, and resource request helpers are in `api-config.js` and `api-client.js`.
+- The portal screens still use their existing local/demo data stores. Wiring them directly to broad list endpoints would expose one person's records to another, and the API does not yet provide a safe signed-in-owner data scope.
+- Client registration and public booking remain local-only until the backend supplies the required create workflows and ID mapping. The public booking form currently creates browser-only IDs, while the API requires database UUIDs for pets, vets, and appointment statuses.
+- Please confirm API CORS allows the deployed frontend origin and localhost development origins. The app should be considered integrated only after authenticated role-based flows and their records are served by the API.
 
 ## Please send the front-end team
 

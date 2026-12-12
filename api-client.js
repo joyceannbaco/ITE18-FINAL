@@ -93,11 +93,47 @@
     return request('auth/me');
   }
 
+  function endpoint(name) {
+    return function (id, options) {
+      const suffix = id === undefined || id === null ? '' : '/' + encodeURIComponent(String(id));
+      return request(name + suffix, options || {});
+    };
+  }
+
+  function get(path, query) {
+    const params = new URLSearchParams();
+    Object.keys(query || {}).forEach(function (key) {
+      const value = query[key];
+      if (value !== undefined && value !== null && value !== '') params.set(key, String(value));
+    });
+    return request(path + (params.size ? '?' + params.toString() : ''));
+  }
+
+  function create(path, body) { return request(path, { method: 'POST', body: body }); }
+  function update(path, body) { return request(path, { method: 'PATCH', body: body }); }
+  function remove(path) { return request(path, { method: 'DELETE' }); }
+
+  const resources = Object.freeze({
+    users: endpoint('users'), owners: endpoint('owners'), veterinarians: endpoint('veterinarians'),
+    pets: endpoint('pets'), appointments: endpoint('appointments'), medicalRecords: endpoint('medical-records'),
+    prescriptions: endpoint('prescriptions'), prescriptionDetails: endpoint('prescription-details'),
+    medicines: endpoint('medicines'), payments: endpoint('payments'), species: endpoint('species'),
+    breeds: endpoint('breeds'), specialties: endpoint('specialties'), statuses: endpoint('statuses'),
+    paymentMethods: endpoint('payment-methods'), paymentStatuses: endpoint('payment-statuses'),
+    vaccinations: endpoint('vacinations'),
+  });
+
   global.PawCareApi = Object.freeze({
     isConfigured,
     request,
     login,
     getProfile: function () { return request('auth/me'); },
+    checkHealth: function () { return request('health'); },
+    get,
+    create,
+    update,
+    remove,
+    resources,
     logout: clearToken,
     getToken,
   });
