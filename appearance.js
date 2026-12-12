@@ -57,6 +57,7 @@
       return parseFloat(global.getComputedStyle(node).fontSize);
     });
     nodes.forEach(function (node, index) {
+      if (node.closest('[data-appearance-scale-ignore]')) return;
       const base = baseSizes[index];
       if (!Number.isFinite(base) || base <= 0) return;
       node.style.setProperty('font-size', (base * factor) + 'px', 'important');

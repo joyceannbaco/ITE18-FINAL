@@ -195,6 +195,7 @@
     const modal = document.getElementById('modal');
     const backdrop = document.getElementById('modalBackdrop');
     if (!modal || !backdrop) return;
+    modal.setAttribute('data-appearance-scale-ignore', '');
     modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Settings</h2><p>Adjust your account and clinic workspace.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Dark mode</strong><p>Use a darker workspace theme.</p></div><input id="darkModeToggle" class="toggle" type="checkbox" aria-label="Dark mode"></div><div class="settings-row"><div><strong>Text size</strong><p>5% · 25% · 50% · 75% · 100%</p></div><div class="text-scale-controls"><input id="textScaleSlider" type="range" min="5" max="100" step="1" aria-label="Text size" value="25"><strong id="textScaleValue">25% · Small</strong></div></div><div class="settings-row"><div><strong>Password</strong><p>Update the password for this device’s demo account.</p></div><button class="btn" data-password-settings>Change password</button></div><p class="form-note">Appearance preferences are saved on this device.</p>';
     modal.querySelector('#darkModeToggle').checked = localStorage.getItem('pawcare-dark-mode') === 'true';
     const percent = Math.max(5, Math.min(100, Number(localStorage.getItem('pawcare-text-size-v3') || 25)));
@@ -208,6 +209,7 @@
     const modal = document.getElementById('modal');
     const backdrop = document.getElementById('modalBackdrop');
     if (!modal || !backdrop) return;
+    modal.setAttribute('data-appearance-scale-ignore', '');
     const hasPassword = Boolean(window.PawCareAuth && window.PawCareAuth.hasPassword());
     modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Change password</h2><p>Choose a new password for your demo account.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><form id="changePasswordForm"><div class="field"><label for="currentPassword">Current password</label><input class="input" id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" ' + (hasPassword ? 'required' : '') + '><p class="form-note">' + (hasPassword ? 'Enter your current password to continue.' : 'No password is set yet. Leave this blank to set your first password.') + '</p></div><div class="field"><label for="newPassword">New password</label><input class="input" id="newPassword" name="newPassword" type="password" minlength="8" autocomplete="new-password" required><p class="form-note">Use at least 8 characters.</p></div><div class="field"><label for="confirmPassword">Confirm new password</label><input class="input" id="confirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div><p class="password-result" id="passwordResult" hidden></p><div class="modal-actions"><button type="button" class="btn" data-password-back>Back to settings</button><button class="btn primary">Save new password</button></div></form>';
     backdrop.hidden = false;
