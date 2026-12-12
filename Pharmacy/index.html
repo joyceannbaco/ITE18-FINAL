@@ -2,13 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
-  <title>PawCare · Medicine Inventory</title>
+  <title>PawCare · Pharmacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pharmacist.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pharmacy.css"><link rel="stylesheet" href="../appearance.css">
 </head>
 <body class="pharmacy-app">
-  <div class="pharmacy-shell">
+  <section class="pharmacy-login-screen" id="pharmacyLoginScreen">
+    <form class="pharmacy-login-card" id="pharmacyLoginForm">
+      <a class="pharmacy-login-back" href="../index.html">← Back</a>
+      <span class="pharmacy-login-mark">✦ PawCare</span>
+      <p class="nav-label">ADMIN ACCESS</p>
+      <h1>Pharmacy login</h1>
+      <p>Sign in with an administrator account to open the Pharmacy portal.</p>
+      <label for="pharmacyAdminEmail">Admin email</label><input id="pharmacyAdminEmail" class="input" name="email" type="email" autocomplete="username" required>
+      <label for="pharmacyAdminPassword">Password</label><input id="pharmacyAdminPassword" class="input" name="password" type="password" autocomplete="current-password" required>
+      <label class="pharmacy-remember"><input type="checkbox" name="remember"> Remember me</label>
+      <p class="pharmacy-login-error" id="pharmacyLoginError" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Log in to Pharmacy</button>
+    </form>
+  </section>
+  <div class="pharmacy-shell" id="pharmacyShell" hidden>
     <aside class="pharmacy-sidebar" id="pharmacySidebar">
       <a class="brand" href="#dashboard"><span class="brand-mark">✦</span><span>PawCare</span></a>
       <div class="nav-label">PHARMACY</div>
@@ -17,6 +31,7 @@
         <button class="nav-item" data-page="inventory"><span class="nav-icon">◈</span>Medicine inventory</button>
         <button class="nav-item" data-page="add"><span class="nav-icon">＋</span>Add medicine</button>
         <button class="nav-item" data-page="expiry"><span class="nav-icon">◷</span>Expiry tracking</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
       </nav>
       <div class="pharmacy-sidebar-bottom"><div class="user-avatar">PH</div><div class="pharmacy-sidebar-user"><strong>Pharmacy</strong><small>Inventory workspace</small></div><button class="btn small pharmacy-logout" id="pharmacyLogout" type="button">↗ <span>Log out</span></button></div>
     </aside>
@@ -28,6 +43,7 @@
   <div id="pharmacyToast" class="pharmacy-toast" aria-live="polite" hidden></div>
   <script src="../api-config.js"></script>
   <script src="../api-client.js"></script>
-  <script src="pharmacist.js"></script>
+  <script src="../appearance.js"></script>
+  <script src="pharmacy.js"></script>
 </body>
 </html>

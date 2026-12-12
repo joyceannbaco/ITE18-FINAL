@@ -173,8 +173,9 @@
 
   function applyAppearanceSettings() {
     document.body.classList.toggle('dark-mode', localStorage.getItem('pawcare-dark-mode') === 'true');
-    const scale = Number(localStorage.getItem('pawcare-text-scale') || 1);
-    document.documentElement.style.setProperty('--app-scale', String(scale));
+    const scale = Math.max(5, Math.min(100, Number(localStorage.getItem('pawcare-text-size-v3') || 25)));
+    document.documentElement.style.setProperty('--app-scale', '1');
+    if (window.PawCareAppearance) window.PawCareAppearance.setTextSize(scale);
   }
 
   function ensureSettingsButton() {
@@ -194,9 +195,11 @@
     const modal = document.getElementById('modal');
     const backdrop = document.getElementById('modalBackdrop');
     if (!modal || !backdrop) return;
-    modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Settings</h2><p>Adjust your account and clinic workspace.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Dark mode</strong><p>Use a darker workspace theme.</p></div><input id="darkModeToggle" class="toggle" type="checkbox" aria-label="Dark mode"></div><div class="settings-row"><div><strong>Text size</strong><p>Increase or reduce the workspace display size.</p></div><div class="text-scale-controls"><button class="btn" data-scale-step="-0.1" aria-label="Make text smaller">A−</button><strong id="textScaleValue">100%</strong><button class="btn" data-scale-step="0.1" aria-label="Make text bigger">A+</button></div></div><div class="settings-row"><div><strong>Password</strong><p>Update the password for this device’s demo account.</p></div><button class="btn" data-password-settings>Change password</button></div><p class="form-note">Appearance preferences are saved on this device.</p>';
+    modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Settings</h2><p>Adjust your account and clinic workspace.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Dark mode</strong><p>Use a darker workspace theme.</p></div><input id="darkModeToggle" class="toggle" type="checkbox" aria-label="Dark mode"></div><div class="settings-row"><div><strong>Text size</strong><p>5% · 25% · 50% · 75% · 100%</p></div><div class="text-scale-controls"><input id="textScaleSlider" type="range" min="5" max="100" step="1" aria-label="Text size" value="25"><strong id="textScaleValue">25% · Small</strong></div></div><div class="settings-row"><div><strong>Password</strong><p>Update the password for this device’s demo account.</p></div><button class="btn" data-password-settings>Change password</button></div><p class="form-note">Appearance preferences are saved on this device.</p>';
     modal.querySelector('#darkModeToggle').checked = localStorage.getItem('pawcare-dark-mode') === 'true';
-    modal.querySelector('#textScaleValue').textContent = Math.round(Number(localStorage.getItem('pawcare-text-scale') || 1) * 100) + '%';
+    const percent = Math.max(5, Math.min(100, Number(localStorage.getItem('pawcare-text-size-v3') || 25)));
+    modal.querySelector('#textScaleSlider').value = String(percent);
+    modal.querySelector('#textScaleValue').textContent = window.PawCareAppearance?.textSizeLabel(percent) || percent + '%';
     backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -219,12 +222,13 @@
   }
 
   function updateTextScale(step) {
-    const current = Number(localStorage.getItem('pawcare-text-scale') || 1);
-    const next = Math.max(0.8, Math.min(1.3, Math.round((current + step) * 10) / 10));
-    localStorage.setItem('pawcare-text-scale', String(next));
-    document.documentElement.style.setProperty('--app-scale', String(next));
+    const next = Math.max(5, Math.min(100, Math.round(Number(step))));
+    localStorage.setItem('pawcare-text-size-v3', String(next));
+    if (window.PawCareAppearance) window.PawCareAppearance.setTextSize(next);
     const value = document.getElementById('textScaleValue');
-    if (value) value.textContent = Math.round(next * 100) + '%';
+    if (value) value.textContent = window.PawCareAppearance?.textSizeLabel(next) || next + '%';
+    const slider = document.getElementById('textScaleSlider');
+    if (slider) slider.value = String(next);
   }
 
   function colorCalendarDays() {
@@ -361,8 +365,10 @@
     if (event.target.closest('#appearanceSettings')) openAppearanceSettings();
     if (event.target.closest('[data-password-settings]')) openPasswordSettings();
     if (event.target.closest('[data-password-back]')) openAppearanceSettings();
-    const scaleButton = event.target.closest('[data-scale-step]');
-    if (scaleButton) updateTextScale(Number(scaleButton.dataset.scaleStep));
+  });
+
+  document.addEventListener('input', function (event) {
+    if (event.target.id === 'textScaleSlider') updateTextScale(event.target.value);
   });
 
   document.addEventListener('submit', async function (event) {

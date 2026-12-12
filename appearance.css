@@ -1,0 +1,16 @@
+/* Shared appearance controls for the PawCare work portals. */
+.pawcare-appearance-settings{display:grid;gap:12px}
+.pawcare-appearance-settings input[type=range]{width:min(340px,100%);accent-color:#0f766e}
+.pawcare-appearance-settings input[type=checkbox]{width:20px;height:20px;accent-color:#0f766e}
+
+body.dark-mode{background:#0b1220!important;color:#e5edf6!important;color-scheme:dark}
+body.dark-mode :not(img):not(svg):not(svg *):not(video):not(canvas){background-color:transparent}
+body.dark-mode :is(.sidebar,.doctor-sidebar,.pharmacy-sidebar,.topbar,.card,.stat-card,.info-card,.profile-hero,.pet-profile-hero,.doctor-profile-hero,.doctor-profile-card,.doctor-settings-card,.portal-card,.client-card,.owner-card,.quick-action,.appointment-card,.client-account-menu,.doctor-account-menu,.modal,.modal-content,.login-card,.pharmacy-login-card,.pharmacy-shell .page-wrap,.care-service,.settings-row){background-color:#172335!important;color:#e5edf6!important;border-color:#344256!important}
+body.dark-mode :is(.main-area,.page-wrap,.doctor-shell,.app-shell,.pharmacy-main,.pharmacy-app){background-color:#0b1220!important;color:#e5edf6!important}
+body.dark-mode :is(h1,h2,h3,h4,h5,p,a,button,label,input,select,textarea,th,td,li,small,strong,em,span,div){color:inherit!important}
+body.dark-mode :is(.muted,.portal-muted,.card-subtitle,.login-subtitle,.login-note,.doctor-account-copy small,.sidebar-user small){color:#a6b4c6!important}
+body.dark-mode :is(input,select,textarea,.input,.select,.textarea){background-color:#101b2b!important;color:#e5edf6!important;border-color:#46566c!important}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#94a3b8!important;opacity:1}
+body.dark-mode :is(button,.btn,.nav-item,.quick-action,.table-wrap){border-color:#344256}
+body.dark-mode :is(.nav-item:hover,.quick-action:hover){background-color:#223146!important}
+body.dark-mode :is(.login-error,.form-message,.pharmacy-login-error,.password-result.error,.doctor-settings-result.error){background:#45252c!important;color:#fecaca!important;border-color:#78333c!important}

@@ -5,12 +5,12 @@
   <title>PawCare · Client Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="client.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="client.css"><link rel="stylesheet" href="../appearance.css">
 </head>
 <body class="role-portal" data-role="Client">
   <section class="login-screen" id="loginScreen">
     <div class="login-decoration"><div class="login-brand"><span class="brand-mark">✦</span><span>PawCare</span></div><div class="login-message"><span class="login-paw">🐾</span><p>Thoughtful care for<br><strong>every companion.</strong></p><span class="login-caption">Your pet’s care, all in one place.</span></div><div class="login-footer">A calmer day for you and your pet starts here.</div></div>
-    <div class="login-main"><form class="login-card" id="loginForm"><a class="client-login-back-link" href="../PawCare/index.html">← Back to PawCare portal</a><div class="login-mobile-brand"><span class="brand-mark">✦</span><strong>PawCare</strong></div><div class="login-kicker">CLIENT PORTAL</div><h1>Welcome back</h1><p class="login-subtitle">Log in with the email registered to your Front Desk owner profile.</p><div class="field"><label for="loginEmail">Owner email</label><input class="input" id="loginEmail" name="email" type="email" autocomplete="username" value="olivia.martin@email.com" required></div><div class="field"><label for="loginPassword">Password</label><input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div><div class="login-options"><label class="remember-label"><input type="checkbox" name="remember" checked> Remember me</label><span>Secure access</span></div><p class="login-error" id="loginError" hidden></p><button class="btn primary login-submit" type="submit">Log in <span>→</span></button><p class="login-note">Front Desk owner emails:<br>olivia.martin@email.com · ethan.brown@email.com<br>sophia.davis@email.com · noah.johnson@email.com</p></form><div class="login-copyright">© PawCare · Client portal</div></div>
+    <div class="login-main"><form class="login-card" id="loginForm"><a class="client-login-back-link" href="../index.html">← Back</a><div class="login-mobile-brand"><span class="brand-mark">✦</span><strong>PawCare</strong></div><div class="login-kicker">CLIENT PORTAL</div><h1>Welcome back</h1><p class="login-subtitle">Log in with the email registered to your Front Desk owner profile.</p><div class="field"><label for="loginEmail">Owner email</label><input class="input" id="loginEmail" name="email" type="email" autocomplete="username" value="olivia.martin@email.com" required></div><div class="field"><label for="loginPassword">Password</label><input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div><div class="login-options"><label class="remember-label"><input type="checkbox" name="remember" checked> Remember me</label><span>Secure access</span></div><p class="login-error" id="loginError" hidden></p><button class="btn primary login-submit" type="submit">Log in <span>→</span></button><p class="login-note">Front Desk owner emails:<br>olivia.martin@email.com · ethan.brown@email.com<br>sophia.davis@email.com · noah.johnson@email.com</p></form><div class="login-copyright">© PawCare · Client portal</div></div>
   </section>
   <div class="app-shell" id="appShell" hidden>
     <aside class="sidebar" id="clientSidebar">
@@ -32,6 +32,7 @@
   </div>
   <script src="../api-config.js"></script>
   <script src="../api-client.js"></script>
+  <script src="../appearance.js"></script>
   <script src="client.js"></script>
 </body>
 </html>

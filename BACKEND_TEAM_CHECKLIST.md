@@ -33,13 +33,14 @@ The front end lives in `front end/`. The NestJS API is a separate project. The s
 - **Clinic hours:** enforce Monday–Saturday availability and Sunday closure on the server as well as in the UI.
 - **Medical records and vaccinations:** specify list/create/update permissions and response shapes.
 - **Medicine recommendations and prescriptions:** define whether a recommendation is a prescription; include purpose, dosage, frequency, instructions, required stop date, and the related pet/doctor IDs. The current prescription DTOs do not expose all of those form fields.
-- **Inventory and payments:** define the fields, list filters, and role permissions needed by Front Desk and Pharmacist screens.
+- **Inventory and payments:** define the fields, list filters, and role permissions needed by Front Desk and Pharmacy screens.
 - **Photos:** tell us whether photos are uploaded to an API endpoint or image storage service, including size/type limits and the URL returned.
 
 ## Backend items to resolve before wiring screens
 
 - Standardize role naming across the role enum, create-user DTO, seed data, JWT claims, role decorators, and tests. The reviewed code uses mixed title-case and uppercase role values.
 - Add role and ownership authorization to the data endpoints. The global JWT guard requires sign-in, but many controllers do not specify role restrictions; users must only access records they are allowed to see.
+- Restrict Pharmacy inventory endpoints to administrator accounts on the server. The front-end admin login is only a user-interface gate and must not be the authorization boundary.
 - Avoid using the seeded `admin@vetclinic.com` / `Admin@123` account in a public deployment. Provide safe, resettable test accounts instead.
 - Ensure production has `NODE_ENV=production`, database/JWT settings, migrations applied, and an exact `FRONTEND_URL`. Keep secrets outside source control.
 - Review database TLS settings. `DB_SSL=true` currently sets `rejectUnauthorized: false`; use the hosting provider's verified certificate configuration for production.
