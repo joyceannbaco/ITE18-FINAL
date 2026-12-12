@@ -3,7 +3,6 @@
 
   const darkKey = 'pawcare-dark-mode';
   const sizeKey = 'pawcare-text-size-v3';
-  const textTargets = 'h1,h2,h3,h4,h5,p,a,button,label,input,select,textarea,th,td,li,small,strong,em,span,summary,legend,dt,dd';
   const sizeLevels = [
     { value: 5, factor: 0.72 },
     { value: 25, factor: 0.82 },
@@ -40,7 +39,7 @@
   }
 
   function applyTextSize() {
-    const nodes = document.querySelectorAll(textTargets);
+    const nodes = Array.from(document.querySelectorAll('body, body *'));
     nodes.forEach(function (node) {
       if (!node.dataset.pawcareInlineFontSaved) {
         node.dataset.pawcareInlineFontSaved = '1';
@@ -54,8 +53,11 @@
 
     const factor = textSizeFactor(currentPercent);
     root.style.setProperty('--pawcare-text-scale', String(factor));
-    nodes.forEach(function (node) {
-      const base = parseFloat(global.getComputedStyle(node).fontSize);
+    const baseSizes = nodes.map(function (node) {
+      return parseFloat(global.getComputedStyle(node).fontSize);
+    });
+    nodes.forEach(function (node, index) {
+      const base = baseSizes[index];
       if (!Number.isFinite(base) || base <= 0) return;
       node.style.setProperty('font-size', (base * factor) + 'px', 'important');
     });
