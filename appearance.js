@@ -68,7 +68,8 @@
     document.querySelectorAll('[data-appearance-size]').forEach(function (control) {
       control.value = String(currentPercent);
       const output = control.parentElement.querySelector('[data-appearance-size-value]');
-      if (output) output.textContent = textSizeLabel(currentPercent);
+      const label = textSizeLabel(currentPercent);
+      if (output && output.textContent !== label) output.textContent = label;
     });
   }
 
