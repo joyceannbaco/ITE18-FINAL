@@ -1,0 +1,202 @@
+body.role-portal{background:#f4f7f8;color:#17212b;min-height:100vh}
+.role-portal .portal-topbar{height:68px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:12px;padding:0 28px;position:sticky;top:0;z-index:5}
+.role-portal .portal-topbar .brand{padding:0;height:auto}
+.role-portal .role-tag{margin-left:auto;color:#64748b;font-size:12px;font-weight:700}
+.role-portal .portal-content{max-width:1250px;margin:auto;padding:30px 28px 60px}
+.role-portal .portal-nav{display:flex;gap:7px;margin:0 0 22px;flex-wrap:wrap}
+.role-portal .portal-nav button{border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;padding:9px 13px;font-weight:700}
+.role-portal .portal-nav button.active{background:#ecfdf5;color:#0f766e;border-color:#99f6e4}
+.role-portal .portal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
+.role-portal .portal-heading h1{font:800 25px Manrope,sans-serif;margin:0}
+.role-portal .portal-heading p{color:#64748b;font-size:13px;margin:6px 0 0}
+.role-portal .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
+.role-portal .portal-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+.role-portal .portal-card h2{font:700 16px Manrope,sans-serif;margin:0 0 12px}
+.role-portal .portal-card h3{font:700 14px Manrope,sans-serif;margin:0 0 6px}
+.role-portal .portal-card p,.role-portal .portal-muted{font-size:12px;color:#64748b;margin:5px 0}
+.role-portal .portal-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #f1f5f9;font-size:12px}
+.role-portal .portal-row:first-of-type{border-top:0}
+.role-portal .portal-row strong{font-size:13px}
+.role-portal .portal-badge{display:inline-flex;padding:5px 9px;border-radius:99px;background:#dcfce7;color:#15803d;font-size:10px;font-weight:700}
+.role-portal .portal-badge.low{background:#ffedd5;color:#c2410c}
+.role-portal .portal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.role-portal .portal-form{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:14px 0}
+.role-portal .portal-form .field{min-width:170px;flex:1;margin:0}
+.role-portal .portal-notice{margin:12px 0;padding:11px 13px;border-radius:9px;background:#ecfdf5;color:#0f766e;font-size:12px}
+.role-portal .portal-table{width:100%;border-collapse:collapse}
+.role-portal .portal-table th,.role-portal .portal-table td{padding:11px 9px;text-align:left;border-top:1px solid #f1f5f9;font-size:12px}
+.role-portal .portal-table th{font-size:10px;color:#94a3b8;text-transform:uppercase}
+.role-portal .portal-table-wrap{overflow:auto}
+@media(max-width:650px){.role-portal .portal-topbar{padding:0 15px}.role-portal .portal-content{padding:22px 15px 40px}.role-portal .portal-heading{display:block}.role-portal .role-tag{font-size:10px}}
+/* Client portal account sidebar and page layouts */
+.client-layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:20px;align-items:start}
+.client-sidebar{position:sticky;top:88px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 10px;min-height:390px;box-shadow:0 5px 18px rgba(15,23,42,.04)}
+.client-sidebar-heading{padding:8px 11px 11px;color:#94a3b8;font-size:10px;font-weight:800;letter-spacing:.1em}
+.client-sidebar nav{display:grid;gap:4px}
+.client-nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:#475569;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
+.client-nav-item>span{width:20px;text-align:center;font-size:16px;color:#0f766e}
+.client-nav-item:hover{background:#f1f5f9}
+.client-nav-item.active{background:#ecfdf5;color:#0f766e}
+.client-sidebar-footer{border-top:1px solid #e2e8f0;margin:16px 4px 0;padding:14px 7px 5px;color:#94a3b8;font-size:10px}
+.client-main{min-width:0}
+.client-main .portal-heading{margin-bottom:18px}
+.client-main .portal-card{margin-bottom:14px}
+.client-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+.client-dashboard-stat{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:13px;align-items:center;text-align:left;color:#17212b;cursor:pointer}
+.client-dashboard-stat>span{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#ecfdf5;color:#0f766e;font-size:20px}
+.client-dashboard-stat>strong{font-size:22px;line-height:1.1}
+.client-dashboard-stat>small{color:#64748b;font-size:11px}
+.client-dashboard-section{margin-top:20px}
+.client-dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.client-dashboard-section-heading h2{font:700 16px Manrope,sans-serif;margin:0}
+.client-dashboard-section-heading p{font-size:11px;color:#64748b;margin:4px 0 0}
+.client-dashboard-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.client-dashboard-shortcut{display:flex;align-items:center;gap:12px;text-align:left;color:#17212b;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.client-dashboard-shortcut:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.09)}
+.client-dashboard-shortcut-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;background:#ecfdf5;color:#0f766e;font-size:19px}
+.client-dashboard-shortcut>span:nth-child(2){display:grid;gap:4px;flex:1}
+.client-dashboard-shortcut strong{font-size:12px}.client-dashboard-shortcut small,.client-dashboard-pet small,.client-dashboard-appointment small{display:block;color:#64748b;font-size:10px;line-height:1.45}
+.client-dashboard-shortcut>b,.client-dashboard-pet>b{color:#0f766e;font-size:16px}
+.client-dashboard-pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.client-dashboard-pet{display:flex;align-items:center;gap:10px;text-align:left;padding:10px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#17212b;cursor:pointer}
+.client-dashboard-pet-photo{width:42px;height:42px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#ecfdf5;color:#0f766e}
+.client-dashboard-pet-photo img{width:100%;height:100%;object-fit:cover}
+.client-dashboard-pet>span:nth-child(2){flex:1;min-width:0}.client-dashboard-pet strong{display:block;font-size:11px}
+.client-dashboard-appointments{display:grid}
+.client-dashboard-appointment{display:flex;gap:18px;padding:12px 0;border-top:1px solid #f1f5f9;font-size:11px}
+.client-dashboard-date{min-width:90px;color:#0f766e;font-weight:700}.client-dashboard-appointment strong{display:block;margin-bottom:4px}
+.client-appointment-layout .calendar-card{padding:18px}
+.client-appointment-layout .day-cell{cursor:pointer;text-align:left}
+.client-appointment-layout .day-cell.open-day{background:#f0fdf4;border-color:#bbf7d0}
+.client-appointment-layout .day-cell.open-day.selected{background:var(--teal);border-color:var(--teal);color:#fff}
+.client-appointment-layout .day-cell.closed,.client-appointment-layout .day-cell.full{cursor:not-allowed}
+.client-appointment-layout .booking-legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:15px;color:#64748b;font-size:10px}
+.client-appointment-layout .booking-legend span{display:flex;align-items:center;gap:6px}
+.client-appointment-layout .legend-dot{width:8px;height:8px;border-radius:50%;background:#14b8a6}
+.client-appointment-layout .legend-dot.full{background:#ef4444}.client-appointment-layout .legend-dot.closed{background:#94a3b8}
+.client-day-capacity{padding:13px 0 15px;border-top:1px solid #f1f5f9}
+.client-full-btn{width:100%;justify-content:center}
+.client-appointment-list{margin-top:16px}
+.client-appointment-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.48)}
+.client-appointment-backdrop[hidden]{display:none!important}
+.client-appointment-modal{width:min(580px,100%);max-height:92vh;overflow:auto;padding:22px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 25px 80px rgba(15,23,42,.25)}
+.client-appointment-modal .modal-header h2{font:800 20px Manrope,sans-serif;margin:0}
+.client-selected-date{display:grid;gap:4px;margin:5px 0 14px;padding:12px;border:1px solid #ccfbf1;border-radius:9px;background:#f0fdfa}
+.client-selected-date span{color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.client-selected-date strong{color:#0f766e;font-size:13px}.client-selected-date small{color:#64748b;font-size:10px}
+.client-appointment-modal .modal-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:8px}
+.client-appointment-modal .btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.client-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.client-dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.client-dashboard-shortcuts{grid-template-columns:1fr}.client-dashboard-section-heading{align-items:flex-start}.client-dashboard-date{min-width:75px}}
+.client-profile-avatar{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#ccfbf1;color:#0f766e;font-weight:800;font-size:19px;margin-bottom:18px}
+.client-profile-avatar-wrap{position:relative;width:max-content}
+.client-profile-photo-button{padding:0;border:0;overflow:hidden;cursor:pointer;transition:box-shadow .16s ease,transform .16s ease}
+.client-profile-photo-button:hover{box-shadow:0 0 0 5px #ccfbf1;transform:scale(1.04)}
+.client-profile-photo-button:focus-visible{outline:3px solid #0f766e;outline-offset:4px}
+.client-avatar-photo{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.client-avatar-menu{top:calc(100% - 8px)}
+.portal-profile-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.portal-profile-form .field{margin-bottom:13px}
+.portal-profile-form .span-all{grid-column:1/-1}
+.portal-profile-form button{justify-self:start;grid-column:1/-1}
+.pet-photo-frame{width:106px;height:106px;margin:0 auto 15px;border:1px dashed #99f6e4;border-radius:50%;background:#f0fdfa;display:grid;place-items:center;overflow:hidden;color:#0f766e;font-size:36px}
+.pet-photo-frame img{width:100%;height:100%;object-fit:cover}
+.pet-photo-button{display:grid;place-items:center;margin:0 auto 8px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.pet-photo-button:hover .pet-photo-frame{box-shadow:0 0 0 5px #ccfbf1;transform:scale(1.04)}
+.pet-photo-button:focus-visible{outline:3px solid #0f766e;outline-offset:4px}
+.pet-photo-frame{transition:transform .16s ease,box-shadow .16s ease}
+.pet-photo-menu-wrap{position:relative;width:max-content;margin:0 auto 8px}
+.pet-profile-photo-wrap{position:relative;width:max-content;flex:none}
+.pet-profile-photo-wrap .pet-photo-button{margin:0}
+.pet-profile-photo-wrap .pet-profile-menu{top:calc(100% - 8px)}
+.pet-profile-menu{position:absolute;top:calc(100% - 4px);left:50%;transform:translateX(-50%);z-index:20;display:grid;gap:3px;width:190px;padding:7px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.16);text-align:left}
+.pet-profile-menu[hidden]{display:none!important}
+.pet-profile-menu button{border:0;border-radius:7px;background:transparent;padding:10px;color:#334155;text-align:left;font-size:12px;font-weight:700;cursor:pointer}
+.pet-profile-menu button:hover{background:#f1f5f9;color:#0f766e}
+.pet-photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pet-photo-viewer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:28px;background:rgba(15,23,42,.78)}
+.pet-photo-viewer img{display:block;max-width:min(88vw,900px);max-height:85vh;object-fit:contain;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+.pet-photo-viewer-close{position:absolute;top:20px;right:24px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#17212b;font-size:28px;line-height:1;cursor:pointer}
+.client-pet-card{text-align:center}
+.client-pet-card .portal-row{text-align:left}
+.client-pet-card>.btn{margin-top:12px}
+.client-pet-profile-hero{display:flex;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid #f1f5f9;margin-bottom:18px}
+.client-pet-profile-hero .pet-photo-frame{margin:0;width:126px;height:126px;flex:none}
+.client-pet-profile-hero h2{font-size:22px!important;margin:0 0 6px!important}
+.client-pet-profile-hero p{font-size:13px!important}
+.client-pet-profile h3{font:700 13px Manrope,sans-serif;margin:0 0 4px}
+.client-edit-pet-form{max-width:780px}
+.client-edit-pet-form button{margin-top:4px}
+.photo-upload{display:grid;gap:7px;margin-top:15px;text-align:left;color:#64748b;font-size:11px;font-weight:700}
+.photo-upload input{max-width:100%;font-size:11px}
+.client-section-gap{margin-top:16px}
+.record-entry{padding:13px 0;border-top:1px solid #f1f5f9}
+.record-entry>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.record-entry strong{font-size:12px}
+.record-entry span{color:#94a3b8;font-size:10px;white-space:nowrap}
+.record-entry p{color:#64748b;font-size:11px;line-height:1.5;margin:7px 0 0}
+.medicine-recommendation-name{margin-top:12px!important}
+@media(max-width:800px){.client-layout{grid-template-columns:1fr}.client-sidebar{position:static;min-height:0}.client-sidebar nav{display:flex;overflow:auto}.client-nav-item{min-width:max-content;width:auto}.client-sidebar-heading,.client-sidebar-footer{display:none}}
+@media(max-width:520px){.portal-profile-form{grid-template-columns:1fr}.portal-profile-form .span-all{grid-column:auto}}
+.client-account-button{margin-left:auto;display:flex;align-items:center;gap:9px;border:0;background:transparent;text-align:left;color:#17212b;padding:4px 8px;border-radius:9px;cursor:pointer}
+.client-account-button:hover{background:#f1f5f9}
+.client-account-avatar{width:34px;height:34px;border-radius:50%;background:#ccfbf1;color:#0f766e;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.client-account-button strong,.client-account-button small{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.client-account-button strong{font-size:11px}.client-account-button small{font-size:9px;color:#64748b;margin-top:2px}
+.client-session-note{margin:-8px 0 14px;color:#64748b;font-size:11px}
+.client-session-note strong{color:#0f766e}
+body.dark-mode .client-account-button{color:var(--ink)}body.dark-mode .client-account-button:hover{background:#223146}
+.client-top-email{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64748b;font-size:10px}
+@media(max-width:700px){.client-top-email{display:none}.client-account-button{display:none}}
+.client-add-pet-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0 0 18px;padding:18px}
+.client-add-pet-form .field{min-width:0!important;margin:0 0 13px!important}
+.client-add-pet-form .field input[type=file]{font-size:11px}
+.breed-help{display:block;margin-top:5px;color:#64748b;font-size:10px;line-height:1.4}
+.client-add-pet-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;padding-top:3px}
+@media(max-width:520px){.client-add-pet-form{grid-template-columns:1fr}.client-add-pet-actions{grid-column:auto}}
+
+.client-add-pet-form[hidden]{display:none!important}
+.client-account-wrap{position:relative;margin-top:auto;border-top:1px solid var(--line);padding:14px 5px 4px}
+.sidebar .client-account-wrap{margin:0 0 18px;border-top:0;border-bottom:1px solid var(--line);padding:0 5px 16px}
+.sidebar .client-account-menu{top:calc(100% + 7px);bottom:auto}
+.sidebar .client-sidebar-brand{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;flex:none}
+.client-sidebar-account{display:flex;align-items:center;gap:10px;width:100%;padding:7px;border:0;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.sidebar .client-sidebar-account .user-avatar{width:46px;height:46px;font-size:14px}
+.client-sidebar-account:hover,.client-sidebar-account[aria-expanded="true"]{background:#f1f5f9}
+.client-sidebar-account .sidebar-user{flex:1;min-width:0}.client-account-chevron{font-size:14px;color:var(--muted)}
+.client-account-menu{position:absolute;left:7px;bottom:75px;width:calc(100% - 14px);display:grid;gap:3px;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 34px rgba(15,23,42,.18);z-index:30}
+.client-account-menu[hidden]{display:none!important}
+.client-account-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left;font-size:12px;font-weight:600;cursor:pointer}
+.client-account-menu button:hover{background:#f1f5f9}.client-account-menu button span{width:18px;text-align:center;color:var(--teal)}
+.portal-profile-details{display:grid;gap:0;max-width:700px}.portal-profile-details>div{padding:12px 0;border-top:1px solid var(--line)}.portal-profile-details small{display:block;color:#94a3b8;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:5px}.portal-profile-details strong{font-size:13px}
+.client-password-card{margin-top:15px}.client-password-card h2{font:700 16px Manrope,sans-serif;margin:0 0 15px}
+.client-settings-result{padding:10px 12px;border-radius:8px;font-size:12px}.client-settings-result.success{background:#dcfce7;color:#166534}.client-settings-result.error{background:#fee2e2;color:#b91c1c}
+body.dark-mode .client-sidebar-account:hover,body.dark-mode .client-sidebar-account[aria-expanded="true"],body.dark-mode .client-account-menu button:hover{background:#223146}
+.client-profile-hero{display:flex;align-items:center;gap:17px;padding:22px;margin-bottom:15px}
+.client-profile-hero .client-profile-avatar{width:94px;height:94px;font-size:24px;margin:0;flex:none}
+.client-profile-identity h2{font:800 21px Manrope,sans-serif;margin:0;color:var(--ink)}
+.client-profile-identity p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.profile-edit-card h2{font:700 15px Manrope,sans-serif;margin:0 0 10px}
+@media(max-width:700px){.client-profile-hero{align-items:flex-start}}
+.client-profile-hero{flex-direction:column;justify-content:center;text-align:center;gap:12px;min-height:210px}
+.client-profile-hero .client-profile-avatar{margin:0 auto}
+.client-profile-identity{display:flex;flex-direction:column;align-items:center;gap:5px}
+.client-profile-identity h2{order:1}
+.client-profile-identity p{order:2;margin:0;color:var(--muted);font-size:13px}
+/* Keep the client name and email on separate lines in the sidebar account row */
+.client-sidebar-account .sidebar-user{display:block;flex:1;min-width:0;line-height:1.25}
+.client-sidebar-account .sidebar-user strong,.client-sidebar-account .sidebar-user small{display:block;width:100%;white-space:normal;overflow-wrap:anywhere}
+.client-sidebar-account .sidebar-user strong{font-size:12px}
+.client-sidebar-account .sidebar-user small{font-size:10px;color:var(--muted);margin-top:4px}
+
+.client-appointment-care-teams{margin-top:16px}.client-care-team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.client-care-team-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #f1f5f9}.client-care-team-row strong{font-size:12px}.client-care-team-row span{color:var(--muted);font-size:11px;text-align:right}@media(max-width:700px){.client-care-team-list{grid-template-columns:1fr}}
+
+.client-care-team-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.client-care-team-card{display:flex;align-items:center;gap:9px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}.client-care-team-avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:11px;font-weight:800}.client-care-team-avatar img{width:100%;height:100%;object-fit:cover}.client-care-team-copy{display:grid;gap:3px;min-width:0}.client-care-team-copy strong{font-size:11px;overflow-wrap:anywhere}.client-care-team-copy small{font-size:9px;color:var(--muted)}@media(max-width:800px){.client-care-team-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.client-care-team-list{grid-template-columns:1fr}}
+
+.client-care-team-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.client-care-team-group{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.client-care-team-group h3{margin:0 0 10px;font:700 13px Manrope,sans-serif;color:var(--ink)}.client-care-team-group .client-care-team-list{grid-template-columns:1fr;gap:7px}.client-care-team-group .client-care-team-card{padding:8px;border-color:#edf1f5}.client-care-team-group .client-care-team-copy small{display:none}@media(max-width:700px){.client-care-team-groups{grid-template-columns:1fr}}
+
+.client-appointment-care-teams{padding:clamp(18px,2.5vw,30px)}.client-care-team-groups{gap:16px}.client-care-team-group{padding:16px}.client-care-team-group .client-care-team-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.client-care-team-group .client-care-team-card{height:100%;min-height:58px;padding:9px 10px}.client-care-team-group .client-care-team-avatar{width:38px;height:38px}.client-care-team-group .client-care-team-copy small{display:block;line-height:1.25}@media(max-width:900px){.client-care-team-group .client-care-team-list{grid-template-columns:1fr}}@media(max-width:700px){.client-care-team-groups{grid-template-columns:1fr}.client-care-team-group .client-care-team-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.client-care-team-group .client-care-team-list{grid-template-columns:1fr}}
+.client-appointment-layout .day-cell.closed{background:#fee2e2;border-color:#fecaca;color:#b91c1c}.client-appointment-layout .day-cell.closed .day-dot{background:#ef4444}.client-appointment-layout .day-cell.closed.selected{background:#fee2e2;border-color:#ef4444;color:#b91c1c}.client-appointment-layout .booking-legend .legend-dot.closed{background:#ef4444}.client-appointment-layout .booking-legend .legend-dot.full{background:#f97316}.client-appointment-layout .calendar-card:after{content:"Clinic open Monday–Saturday · Closed Sunday";display:block;margin-top:13px;padding:8px 10px;border-radius:7px;background:#fff1f0;color:#a63232;font-size:10px;font-weight:700}
+.client-profile-page-actions{display:flex;justify-content:flex-end;margin:0 0 12px}
+.client-login-back-link{display:inline-block;margin:0 0 18px;color:#64748b;font-size:12px;font-weight:700;text-decoration:none}.client-login-back-link:hover{color:#0f766e}
+.archive-pet-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.archive-pet-card .pet-photo-frame{width:74px;height:74px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#ecfdf5;color:#0f766e;font-size:25px}.archive-pet-card .pet-photo-frame img{width:100%;height:100%;object-fit:cover}.archive-pet-card h2,.archive-pet-card p{margin:0}.archive-pet-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}.archive-empty{grid-column:1/-1;text-align:center;color:var(--muted)}
