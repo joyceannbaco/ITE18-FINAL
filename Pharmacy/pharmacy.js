@@ -6,8 +6,9 @@
   function showLogin(){loginScreen.hidden=false;shell.hidden=true;}
   function enterPharmacy(){loginScreen.hidden=true;shell.hidden=false;render();}
   function setLoginError(message){loginError.textContent=message;loginError.hidden=false;}
-  loginForm.addEventListener('submit',function(event){event.preventDefault();loginError.hidden=true;const username=String(loginForm.elements.username.value||'').trim().toLowerCase();const password=loginForm.elements.password.value;if(username==='user'&&password==='12345'){enterPharmacy();return;}setLoginError('Incorrect username or password.');});
-  showLogin();
+  function isAdmin(profile){const role=String(profile?.role||profile?.user?.role||'').trim().toLowerCase();return role==='admin'||role==='administrator';}
+  loginForm.addEventListener('submit',async function(event){event.preventDefault();loginError.hidden=true;const submit=loginForm.querySelector('button[type="submit"]');submit.disabled=true;try{const profile=await window.PawCareApi.login(loginForm.elements.email.value,loginForm.elements.password.value,false);if(isAdmin(profile)){window.PawCareApi.logout();setLoginError('Use a regular Pharmacy user account. Admin accounts cannot sign in here.');return;}enterPharmacy();}catch(error){setLoginError(error.message||'Unable to sign in. Check your account and the API connection.');}finally{submit.disabled=false;}});
+  if(window.PawCareApi.getToken()){window.PawCareApi.getProfile().then(function(profile){if(isAdmin(profile)){window.PawCareApi.logout();showLogin();}else enterPharmacy();}).catch(function(){window.PawCareApi.logout();showLogin();});}else showLogin();
   const STORAGE_KEY='pawcare-medicine-inventory';
   const seed=[
     {id:'MED-1001',name:'Amoxicillin 500 mg',category:'Antibiotic',stock:120,unit:'capsules',expiry:'2026-12-20',dateAdded:'2026-10-14',supplier:'PawCare Supply'},
@@ -51,6 +52,6 @@
   document.addEventListener('input',event=>{if(event.target.id==='medicineSearch'){search=event.target.value;const pos=event.target.selectionStart;page.innerHTML=inventoryPage();const field=document.getElementById('medicineSearch');field.focus();field.setSelectionRange(pos,pos);}});
   document.addEventListener('change',event=>{if(event.target.id==='medicineFilter'){filter=event.target.value;render();}});
   document.addEventListener('submit',event=>{if(event.target.id!=='medicineForm')return;event.preventDefault();const data=new FormData(event.target),existing=medicines.find(m=>m.id===editingId);const record={id:existing?.id||'MED-'+Date.now().toString().slice(-7),name:data.get('name').trim(),category:data.get('category'),stock:Number(data.get('stock')),unit:data.get('unit'),expiry:data.get('expiry'),dateAdded:data.get('dateAdded'),supplier:data.get('supplier').trim()};if(existing)medicines=medicines.map(m=>m.id===editingId?record:m);else medicines.unshift(record);persist();editingId='';currentPage='inventory';filter='All medicines';render();toast(existing?'Medicine details updated.':'New medicine added to inventory.');});
-  document.getElementById('pharmacyLogout').addEventListener('click',()=>{window.location.href='../index.html';});
+  document.getElementById('pharmacyLogout').addEventListener('click',()=>{window.PawCareApi.logout();window.location.href='../index.html';});
   const nowDate=new Date();document.getElementById('pharmacyToday').textContent=nowDate.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 })();

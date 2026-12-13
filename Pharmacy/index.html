@@ -15,7 +15,7 @@
       <p class="nav-label">USER ACCESS</p>
       <h1>Pharmacy user login</h1>
       <p>Enter your Pharmacy user credentials to continue.</p>
-      <label for="pharmacyUsername">Username</label><input id="pharmacyUsername" class="input" name="username" type="text" autocomplete="username" required>
+      <label for="pharmacyEmail">User email</label><input id="pharmacyEmail" class="input" name="email" type="email" autocomplete="username" required>
       <label for="pharmacyPassword">Password</label><input id="pharmacyPassword" class="input" name="password" type="password" autocomplete="current-password" required>
       <p class="pharmacy-login-error" id="pharmacyLoginError" role="alert" hidden></p>
       <button class="btn primary" type="submit">Log in to Pharmacy</button>
@@ -40,7 +40,9 @@
     </main>
   </div>
   <div id="pharmacyToast" class="pharmacy-toast" aria-live="polite" hidden></div>
+  <script src="../api-config.js?v=api-auth-20261213"></script>
+  <script src="../api-client.js?v=api-auth-20261213"></script>
   <script src="../appearance.js?v=no-text-sizing-20261213"></script>
-  <script src="pharmacy.js?v=local-pharmacy-login-20261213"></script>
+  <script src="pharmacy.js?v=api-auth-20261213"></script>
 </body>
 </html>
