@@ -61,6 +61,7 @@
   }
 
   function setSignedOut() {
+    window.PawCareApi.logout();
     localStorage.removeItem(authKey);
     sessionStorage.removeItem(authKey);
     appShell.hidden = true;
@@ -73,7 +74,7 @@
 
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    const email = form.elements.email.value.trim();
+    const email = form.elements.email.value.trim().toLowerCase();
     const password = form.elements.password.value;
     if (!email || !password) {
       error.textContent = 'Enter your work email and password to log in.';
@@ -81,30 +82,25 @@
       return;
     }
 
-    const key = passwordKey(email);
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
     try {
-      const storedPassword = localStorage.getItem(key);
-      if (storedPassword) {
-        const valid = await matchesPassword(password, JSON.parse(storedPassword));
-        if (!valid) {
-          error.textContent = 'That email and password combination was not recognized.';
-          error.hidden = false;
-          return;
-        }
-      } else {
-        localStorage.setItem(key, JSON.stringify(await createPasswordRecord(password)));
+      const profile = await window.PawCareApi.login(email, password, form.elements.remember.checked);
+      if (String(profile && profile.role || '').toLowerCase() !== 'receptionist') {
+        window.PawCareApi.logout();
+        throw new Error('This account is not registered as Front Desk/Receptionist.');
       }
+      const user = { email: profile.email || email, name: displayName(profile.email || email) };
+      const storage = form.elements.remember.checked ? localStorage : sessionStorage;
+      storage.setItem(authKey, JSON.stringify(user));
+      error.hidden = true;
+      setSignedIn(user);
     } catch (failure) {
       error.textContent = failure.message || 'Unable to log in right now. Please try again.';
       error.hidden = false;
-      return;
+    } finally {
+      submit.disabled = false;
     }
-
-    const user = { email: email, name: displayName(email) };
-    const storage = form.elements.remember.checked ? localStorage : sessionStorage;
-    storage.setItem(authKey, JSON.stringify(user));
-    error.hidden = true;
-    setSignedIn(user);
   });
 
   document.getElementById('signOutBtn').addEventListener('click', setSignedOut);
@@ -152,9 +148,16 @@
     if (loginNote) loginNote.textContent = 'A PawCare website booking is ready to review after you sign in.';
   }
   const forceLogin = new URLSearchParams(window.location.search).get('login') === '1';
-  const existingUser = readUser();
-  if (existingUser && existingUser.email && !forceLogin) setSignedIn(existingUser);
-  else {
+  if (window.PawCareApi.getToken() && !forceLogin) {
+    window.PawCareApi.getProfile().then(function (profile) {
+      if (String(profile && profile.role || '').toLowerCase() !== 'receptionist') throw new Error('Wrong employee role');
+      const user = { email: profile.email, name: displayName(profile.email) };
+      const storage = localStorage.getItem(authKey) !== null ? localStorage : sessionStorage;
+      storage.setItem(authKey, JSON.stringify(user));
+      setSignedIn(user);
+    }).catch(function () { setSignedOut(); });
+  } else {
+    if (forceLogin) setSignedOut();
     appShell.hidden = true;
     loginScreen.hidden = false;
     document.body.classList.add('auth-page');

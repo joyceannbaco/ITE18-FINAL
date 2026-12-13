@@ -1,14 +1,14 @@
 # PawCare front-end/backend integration checklist
 
-The workspace contains the frontend in `front end/` and a separate NestJS backend in `Vet-Clinic-Management-System-main (1)/Vet-Clinic-Management-System-main/`. Backend source was inspected read-only; no backend files were changed.
+The workspace contains the frontend in `front end/` and a separate NestJS backend copy in `Vet-Clinic-Management-System-main (1)/Vet-Clinic-Management-System-main/`. The current account feature adds backend routes and access-control changes in that local copy; the backend team must bring those changes into its repository and deploy them for the live UI to work.
 
 ## Findings from the current backend source
 
 - The frontend URL configuration is correct: local API origin `http://localhost:3000`, hosted API origin `https://vet-clinic-management-system.onrender.com`, and `/api/v1` prefix. The backend also sets the global prefix to `/api/v1`.
 - The backend's `main.ts` uses strict CORS. In production, if `FRONTEND_URL` is missing, it sets the allowed origin to `false`, so browser requests from the deployed frontend are blocked. Set the backend Render environment variable `FRONTEND_URL` to `https://ite18-final.onrender.com`. Add any local dev origins used (for example, `http://localhost:5500`) as comma-separated origins. Redeploy the backend after changing its environment.
 - Backend auth routes match the shared API helper: `POST /api/v1/auth/login` accepts `{email,password}` and returns `access_token`; `GET /api/v1/auth/me` returns the authenticated user profile. The helper attaches `Authorization: Bearer <access_token>`.
-- The backend seed source only creates an `ADMIN` user. It does not seed a veterinarian, receptionist, or owner. The Pharmacy frontend calls backend auth and accepts Admin accounts only, matching its restricted portal access.
-- Frontend portal logins and data are still mostly browser-demo/localStorage flows. The Pharmacy login is the only portal login wired to the API; inventory remains localStorage. A configured API URL alone does not connect the portal data screens.
+- The backend seed source creates an `ADMIN` user. Client registration now uses `POST /api/v1/auth/register` to create a User with role `Owner` and a linked Owner profile. The Admin-only Pharmacy screen creates `Veterinarian` and `Receptionist` users through `POST /api/v1/users`.
+- Client, Doctor, Front Desk, and Pharmacy login forms now authenticate against the API and verify the expected role. Most portal records and data screens still use browser demo/localStorage flows; authentication does not yet migrate those records to the API.
 - Backend controllers have a global JWT guard, but most resource controllers have no role decorators or owner scoping. Their `GET /owners`, `/pets`, `/appointments`, `/medical-records`, `/prescriptions`, `/payments`, and `/medicines` return broad lists. Do not bind client-facing screens to those list routes until backend role and record ownership filters are enforced.
 - The API uses UUID foreign keys while the frontend demo creates IDs such as `OW-*`, `PET-*`, and `APT-*`. The frontend must load database IDs and lookup records instead of sending those demo IDs.
 - The frontend appointment UI has separate date/time and statuses such as Confirmed/Waiting. The API appointment DTO requires `pet_id`, `vet_id`, `appointment_status_id`, and `appointment_date`, with only an optional `reason`; its seeded appointment status names are Scheduled/Completed/Cancelled/No-Show. The integration needs an agreed status mapping and ISO date/time/timezone format.
@@ -18,6 +18,14 @@ The workspace contains the frontend in `front end/` and a separate NestJS backen
 - The seed source includes a fixed admin password in source. Rotate it in the deployed service and move demo credentials into environment configuration before public use.
 
 Do not treat local demo records as backend records. Connect one role at a time after CORS, role accounts, authorization, and DTO mappings are confirmed.
+
+## Account feature added in the current workspace
+
+- Public client registration: `POST /api/v1/auth/register` accepts email, password, first name, last name, phone number, and optional address; creates the `Owner` role and linked owner profile in one DB transaction; returns a bearer token and owner profile.
+- Signed-in client profile: `GET /api/v1/owners/me` returns only the owner profile linked to the caller's JWT user ID.
+- Admin employee creation: `POST /api/v1/users` now has an Admin role guard; the Pharmacy portal offers Doctor/Veterinarian and Front Desk/Receptionist roles.
+- The account feature source is in the local backend copy, which has no `.git` directory. Backend team must port these files to its maintained repository, deploy the backend, and verify that database migrations/schema support the transaction. Do not expect the current hosted API to expose these routes until that deployment is done.
+- Employee creation makes login accounts only. It does not yet create detailed Veterinarian/Receptionist staff profile records. Portal business data remains local/demo data.
 
 ## Front-end connection status
 

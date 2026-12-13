@@ -22,6 +22,7 @@
 .login-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px;color:#64748b;font-size:11px}
 .remember-label{display:flex;align-items:center;gap:7px}.remember-label input{accent-color:#0f766e}
 .login-submit{width:100%;justify-content:center;padding:12px 15px;font-size:13px}.login-submit span{margin-left:auto}
+.client-create-account-link{display:block;width:100%;border:0;background:transparent;color:#0f766e;font:600 13px 'DM Sans',sans-serif;margin-top:14px;padding:8px;cursor:pointer}.client-create-account-link:hover{text-decoration:underline}.client-register-form[hidden]{display:none}
 .login-note{color:#94a3b8;text-align:center;font-size:10px;margin:15px 0 0}
 .login-error{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12px;padding:10px 12px;margin:0 0 14px}
 .login-copyright{font-size:10px;color:#94a3b8;margin-top:24px;text-align:center}

@@ -93,6 +93,18 @@
     return request('auth/me');
   }
 
+  async function registerOwner(ownerDetails, remember) {
+    const result = await request('auth/register', {
+      method: 'POST',
+      body: ownerDetails,
+    });
+    if (!result || typeof result.access_token !== 'string' || !result.access_token) {
+      throw new Error('The account registration response did not include access_token.');
+    }
+    storeToken(result.access_token, Boolean(remember));
+    return result;
+  }
+
   function endpoint(name) {
     return function (id, options) {
       const suffix = id === undefined || id === null ? '' : '/' + encodeURIComponent(String(id));
@@ -127,7 +139,9 @@
     isConfigured,
     request,
     login,
+    registerOwner,
     getProfile: function () { return request('auth/me'); },
+    getOwnerProfile: function () { return request('owners/me'); },
     checkHealth: function () { return request('health'); },
     get,
     create,
