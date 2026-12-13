@@ -31,6 +31,22 @@
     } catch (_) {}
   }
 
+  function normalizeProfile(profile) {
+    let current = profile;
+    for (let depth = 0; depth < 4 && current && typeof current === 'object'; depth += 1) {
+      if (current.data && typeof current.data === 'object') current = current.data;
+      else if (!current.role && current.user && typeof current.user === 'object') current = current.user;
+      else break;
+    }
+    return current || {};
+  }
+
+  function normalizeRole(value) {
+    const role = String(value || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+    const aliases = { client: 'owner', petowner: 'owner', vet: 'veterinarian', doctor: 'veterinarian', frontdesk: 'receptionist', frontdeskstaff: 'receptionist', pharmacy: 'pharmacist' };
+    return aliases[role] || role;
+  }
+
   async function request(path, options) {
     if (!isConfigured()) {
       throw new Error('PawCare API is not configured. Set apiBaseUrl in api-config.js.');
@@ -87,12 +103,13 @@
     const result = await request('auth/login', {
       method: 'POST',
       body: { email: String(email || '').trim().toLowerCase(), password },
+      anonymous: true,
     });
     if (!result || typeof result.access_token !== 'string' || !result.access_token) {
       throw new Error('The API login response did not include access_token.');
     }
     storeToken(result.access_token, Boolean(remember));
-    return request('auth/me');
+    return getProfile();
   }
 
   async function registerOwner(ownerDetails, remember) {
@@ -167,8 +184,9 @@
     requestStaffAccount,
     getStaffInvite,
     completeStaffInvite,
-    getProfile: function () { return request('auth/me'); },
-    getOwnerProfile: function () { return request('owners/me'); },
+    getProfile: function () { return request('auth/me').then(normalizeProfile); },
+    getOwnerProfile: function () { return request('owners/me').then(function (owner) { return owner && owner.data ? owner.data : owner; }); },
+    normalizeRole,
     checkHealth: function () { return request('health'); },
     get,
     create,

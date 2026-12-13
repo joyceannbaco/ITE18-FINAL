@@ -51,7 +51,7 @@
     submit.disabled = true;
     try {
       const profile = await window.PawCareApi.login(loginForm.elements.email.value, loginForm.elements.password.value, document.getElementById('remember').checked);
-      const role = String(profile && profile.role || '').trim().toLowerCase();
+      const role = window.PawCareApi.normalizeRole(profile && profile.role);
       const selectedPortal = portalChoice.value;
       const allowed = role === portalRoutes[selectedPortal].role;
       if (!allowed) {
@@ -149,6 +149,11 @@
   });
 
   const params = new URLSearchParams(window.location.search);
+  const signInReason = params.get('reason');
+  if (signInReason) {
+    loginError.textContent = signInReason;
+    loginError.hidden = false;
+  }
   staffInviteToken = params.get('staffInvite') || '';
   const requestedPortal = params.get('portal');
   if (requestedPortal && portalRoutes[requestedPortal]) portalChoice.value = requestedPortal;

@@ -81,7 +81,7 @@
     submit.disabled = true;
     try {
       const profile = await window.PawCareApi.login(email, password, form.elements.remember.checked);
-      if (String(profile && profile.role || '').toLowerCase() !== 'receptionist') {
+      if (window.PawCareApi.normalizeRole(profile && profile.role) !== 'receptionist') {
         window.PawCareApi.logout();
         throw new Error('This account is not registered as Front Desk/Receptionist.');
       }
@@ -145,12 +145,17 @@
   const forceLogin = new URLSearchParams(window.location.search).get('login') === '1';
   if (window.PawCareApi.getToken() && !forceLogin) {
     window.PawCareApi.getProfile().then(function (profile) {
-      if (String(profile && profile.role || '').toLowerCase() !== 'receptionist') throw new Error('Wrong employee role');
+      if (window.PawCareApi.normalizeRole(profile && profile.role) !== 'receptionist') throw new Error('Wrong employee role');
       const user = { email: profile.email, name: displayName(profile.email) };
       const storage = localStorage.getItem(authKey) !== null ? localStorage : sessionStorage;
       storage.setItem(authKey, JSON.stringify(user));
       setSignedIn(user);
-    }).catch(function () { setSignedOut(); });
+    }).catch(function (failure) {
+      window.PawCareApi.logout();
+      localStorage.removeItem(authKey);
+      sessionStorage.removeItem(authKey);
+      window.location.replace('../index.html?portal=frontdesk&reason=' + encodeURIComponent(failure.message || 'Please sign in again.'));
+    });
   } else {
     if (forceLogin) setSignedOut();
     else window.location.replace('../index.html?portal=frontdesk');

@@ -6,9 +6,9 @@
   function showLogin(){loginScreen.hidden=false;shell.hidden=true;}
   function enterPharmacy(){loginScreen.hidden=true;shell.hidden=false;render();}
   function setLoginError(message){loginError.textContent=message;loginError.hidden=false;}
-  function allowPharmacyUser(profile){const role=String(profile?.role||profile?.user?.role||'').trim().toLowerCase();if(role!=='pharmacist'){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy');return false;}return true;}
+  function allowPharmacyUser(profile){const role=window.PawCareApi.normalizeRole(profile?.role||profile?.user?.role);if(role!=='pharmacist'){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy&reason='+encodeURIComponent('This account is not registered for Pharmacy.'));return false;}return true;}
   loginForm.addEventListener('submit',async function(event){event.preventDefault();loginError.hidden=true;const submit=loginForm.querySelector('button[type="submit"]');submit.disabled=true;try{const profile=await window.PawCareApi.login(loginForm.elements.email.value,loginForm.elements.password.value,false);if(allowPharmacyUser(profile))enterPharmacy();}catch(error){setLoginError(error.message||'Unable to sign in. Check your account and the API connection.');}finally{submit.disabled=false;}});
-  if(window.PawCareApi.getToken()){window.PawCareApi.getProfile().then(function(profile){if(allowPharmacyUser(profile))enterPharmacy();}).catch(function(){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy');});}else window.location.replace('../index.html?portal=pharmacy');
+  if(window.PawCareApi.getToken()){window.PawCareApi.getProfile().then(function(profile){if(allowPharmacyUser(profile))enterPharmacy();}).catch(function(error){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy&reason='+encodeURIComponent(error.message||'Please sign in again.'));});}else window.location.replace('../index.html?portal=pharmacy');
   const STORAGE_KEY='pawcare-medicine-inventory';
   const seed=[
     {id:'MED-1001',name:'Amoxicillin 500 mg',category:'Antibiotic',stock:120,unit:'capsules',expiry:'2026-12-20',dateAdded:'2026-10-14',supplier:'PawCare Supply'},
