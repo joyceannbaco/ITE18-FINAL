@@ -94,10 +94,15 @@
   }
 
   async function registerOwner(ownerDetails, remember) {
-    const result = await request('auth/register', {
-      method: 'POST',
-      body: ownerDetails,
-    });
+    let result;
+    try {
+      // The deployed Swagger lists /register, while the local backend copy
+      // mounts registration under /auth/register. Support both route layouts.
+      result = await request('register', { method: 'POST', body: ownerDetails });
+    } catch (error) {
+      if (error.status !== 404 && error.status !== 405) throw error;
+      result = await request('auth/register', { method: 'POST', body: ownerDetails });
+    }
     if (!result || typeof result.access_token !== 'string' || !result.access_token) {
       throw new Error('The account registration response did not include access_token.');
     }
