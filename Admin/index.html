@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PawCare · Admin approvals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../login.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <main class="admin-wrap">
+    <form class="auth-card admin-login" id="adminLoginForm">
+      <a class="back-button" href="../index.html">← Back to portal login</a>
+      <p class="auth-kicker">PAWCARE ADMIN</p><h2>Staff account requests</h2>
+      <p class="auth-description">Sign in as an administrator to review staff requests and send approval invites.</p>
+      <div class="field"><label for="adminEmail">Admin email</label><input class="control" id="adminEmail" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="adminPassword">Password</label><input class="control" id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
+      <p class="message error" id="adminLoginError" role="alert" hidden></p><button class="primary-button" type="submit">Log in as Admin</button>
+    </form>
+    <section class="admin-panel" id="adminPanel" hidden>
+      <header class="admin-header"><div><p class="auth-kicker">PAWCARE ADMIN</p><h1>Staff account requests</h1><p>Approve or reject requests for Doctor, Front Desk, and Pharmacy accounts.</p></div><button class="secondary-button" id="adminLogout" type="button">Log out</button></header>
+      <p class="admin-notice" id="adminNotice" role="status" hidden></p>
+      <div id="requestList" class="request-list"><p>Loading requests…</p></div>
+    </section>
+  </main>
+  <script src="../api-config.js?v=staff-invite-20261213b"></script>
+  <script src="../api-client.js?v=staff-invite-20261213b"></script>
+  <script src="admin.js?v=staff-invite-20261213b"></script>
+</body>
+</html>

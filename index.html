@@ -28,11 +28,20 @@
         <label class="remember"><input id="remember" type="checkbox" checked> Remember me</label>
         <p class="message error" id="loginError" role="alert" hidden></p>
         <button class="primary-button" id="loginSubmit" type="submit">Log in</button>
-        <button class="text-button" id="showRegister" type="button">Create a client account</button>
+        <button class="text-button" id="showRegister" type="button">Create an account</button>
+      </form>
+
+      <form class="auth-card" id="accountTypeForm" hidden>
+        <button class="back-button" id="accountChoiceBack" type="button">← Back to log in</button>
+        <p class="auth-kicker">NEW ACCOUNT</p><h2>Choose account type</h2>
+        <p class="auth-description">Are you a client or a member of the veterinary staff?</p>
+        <div class="field"><label for="accountType">I am a</label><select id="accountType" class="control"><option value="client">Client</option><option value="staff">Veterinary staff</option></select></div>
+        <p class="message error" id="accountTypeError" role="alert" hidden></p>
+        <button class="primary-button" id="continueAccountType" type="button">Continue</button>
       </form>
 
       <form class="auth-card" id="registerForm" hidden>
-        <button class="back-button" id="backToLogin" type="button">← Back to log in</button>
+        <button class="back-button" id="backToAccountChoice" type="button">← Back</button>
         <p class="auth-kicker">CLIENT PORTAL</p>
         <h2>Create an account</h2>
         <p class="auth-description">Create your client account to access your pets’ care.</p>
@@ -46,11 +55,35 @@
         <p class="message error" id="registerError" role="alert" hidden></p>
         <button class="primary-button" id="registerSubmit" type="submit">Create account</button>
       </form>
-      <footer>© PawCare · Veterinary care portal</footer>
+
+      <form class="auth-card" id="staffRequestForm" hidden>
+        <button class="back-button" id="staffRequestBack" type="button">← Back</button>
+        <p class="auth-kicker">VETERINARY STAFF</p><h2>Request an account</h2>
+        <p class="auth-description">Enter your work email and role. An administrator will review your request and email you if it is approved.</p>
+        <div class="field"><label for="staffRole">Staff role</label><select id="staffRole" class="control" name="role" required><option value="Veterinarian">Doctor</option><option value="Receptionist">Front Desk</option><option value="Pharmacist">Pharmacy</option></select></div>
+        <div class="field"><label for="staffEmail">Work email</label><input id="staffEmail" class="control" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+        <p class="message" id="staffRequestResult" role="status" hidden></p>
+        <button class="primary-button" id="staffRequestSubmit" type="submit">Send request for approval</button>
+      </form>
+
+      <form class="auth-card" id="staffInviteForm" hidden>
+        <p class="auth-kicker">APPROVED STAFF INVITATION</p><h2>Finish creating your account</h2>
+        <p class="auth-description" id="staffInviteDescription">Your account request was approved. Complete your details below.</p>
+        <div class="field"><label for="inviteEmail">Approved email</label><input id="inviteEmail" class="control" readonly></div>
+        <div class="field"><label for="inviteRole">Portal</label><input id="inviteRole" class="control" readonly></div>
+        <div class="field"><label for="inviteFirstName">First name</label><input id="inviteFirstName" class="control" name="first_name" maxlength="50" required></div>
+        <div class="field"><label for="inviteLastName">Last name</label><input id="inviteLastName" class="control" name="last_name" maxlength="50" required></div>
+        <div class="field"><label for="invitePhone">Phone number</label><input id="invitePhone" class="control" name="phone_number" maxlength="20" required></div>
+        <div class="field"><label for="invitePassword">Password (at least 8 characters)</label><input id="invitePassword" class="control" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="field"><label for="inviteConfirmPassword">Confirm password</label><input id="inviteConfirmPassword" class="control" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <p class="message error" id="staffInviteError" role="alert" hidden></p>
+        <button class="primary-button" id="staffInviteSubmit" type="submit">Create staff account</button>
+      </form>
+      <footer>© PawCare · Veterinary care portal · <a href="Admin/index.html">Administrator approvals</a></footer>
     </section>
   </main>
   <script src="api-config.js?v=shared-login-20261213"></script>
-  <script src="api-client.js?v=shared-login-20261213"></script>
-  <script src="login.js?v=shared-login-20261213"></script>
+  <script src="api-client.js?v=staff-invite-20261213b"></script>
+  <script src="login.js?v=staff-invite-20261213b"></script>
 </body>
 </html>

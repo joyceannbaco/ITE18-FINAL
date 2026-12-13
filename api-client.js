@@ -105,6 +105,23 @@
     return result;
   }
 
+  function requestStaffAccount(requestDetails) {
+    return create('auth/staff-requests', requestDetails);
+  }
+
+  function getStaffInvite(token) {
+    return get('auth/staff-invites/' + encodeURIComponent(String(token || '')));
+  }
+
+  async function completeStaffInvite(accountDetails, remember) {
+    const result = await create('auth/staff-invites', accountDetails);
+    if (!result || typeof result.access_token !== 'string' || !result.access_token) {
+      throw new Error('The account response did not include an access token.');
+    }
+    storeToken(result.access_token, Boolean(remember));
+    return result;
+  }
+
   function endpoint(name) {
     return function (id, options) {
       const suffix = id === undefined || id === null ? '' : '/' + encodeURIComponent(String(id));
@@ -140,6 +157,9 @@
     request,
     login,
     registerOwner,
+    requestStaffAccount,
+    getStaffInvite,
+    completeStaffInvite,
     getProfile: function () { return request('auth/me'); },
     getOwnerProfile: function () { return request('owners/me'); },
     checkHealth: function () { return request('health'); },
