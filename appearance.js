@@ -55,7 +55,11 @@
     const factor = textSizeFactor(currentPercent);
     root.style.setProperty('--pawcare-text-scale', String(factor));
     const baseSizes = nodes.map(function (node) {
-      return parseFloat(global.getComputedStyle(node).fontSize);
+      const savedBase = Number(node.dataset.pawcareBaseFontSize);
+      if (Number.isFinite(savedBase) && savedBase > 0) return savedBase;
+      const base = parseFloat(global.getComputedStyle(node).fontSize);
+      if (Number.isFinite(base) && base > 0) node.dataset.pawcareBaseFontSize = String(base);
+      return base;
     });
     nodes.forEach(function (node, index) {
       if (node.closest('[data-appearance-scale-ignore]')) return;
