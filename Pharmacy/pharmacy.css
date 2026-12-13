@@ -27,5 +27,4 @@ body.dark-mode .pharmacy-sidebar,body.dark-mode .pharmacy-form-card,body.dark-mo
 .pharmacy-login-mark{font:800 16px Manrope,sans-serif;color:#0f766e}
 .pharmacy-remember{display:flex;align-items:center;gap:8px;font-size:12px}
 .pharmacy-login-error{margin:0;padding:10px 12px;border-radius:8px;background:#fff1f0;color:#a12b2b;font-size:12px}
-.pharmacy-account-result{margin:0;padding:10px 12px;border-radius:8px;font-size:13px}.pharmacy-account-result.success{background:#ecfdf5;color:#047857}.pharmacy-account-result.error{background:#fff1f0;color:#a12b2b}
 .pharmacy-login-screen[hidden],.pharmacy-shell[hidden]{display:none!important}
