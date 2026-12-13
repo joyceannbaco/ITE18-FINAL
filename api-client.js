@@ -138,7 +138,7 @@
       throw new Error('The API login response did not include access_token.');
     }
     storeToken(result.access_token, Boolean(remember));
-    return getProfile();
+    return request('auth/me').then(normalizeProfile);
   }
 
   async function registerOwner(ownerDetails, remember) {
