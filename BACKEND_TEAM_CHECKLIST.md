@@ -1,6 +1,23 @@
 # PawCare front-end/backend integration checklist
 
-The front end lives in `front end/`. The NestJS API is a separate project. The shared API client in `api-config.js` and `api-client.js` now selects `http://localhost:3000` for local development and `https://vet-clinic-management-system.onrender.com` on hosted pages. It adds `/api/v1`, sends JSON, and attaches the bearer token after login. Existing portal data flows have not been switched wholesale to the API: the current backend contract is missing ownership-scoped reads and several operations required by the UI. Do not treat local demo records as backend data.
+The workspace contains the frontend in `front end/` and a separate NestJS backend in `Vet-Clinic-Management-System-main (1)/Vet-Clinic-Management-System-main/`. Backend source was inspected read-only; no backend files were changed.
+
+## Findings from the current backend source
+
+- The frontend URL configuration is correct: local API origin `http://localhost:3000`, hosted API origin `https://vet-clinic-management-system.onrender.com`, and `/api/v1` prefix. The backend also sets the global prefix to `/api/v1`.
+- The backend's `main.ts` uses strict CORS. In production, if `FRONTEND_URL` is missing, it sets the allowed origin to `false`, so browser requests from the deployed frontend are blocked. Set the backend Render environment variable `FRONTEND_URL` to `https://ite18-final.onrender.com`. Add any local dev origins used (for example, `http://localhost:5500`) as comma-separated origins. Redeploy the backend after changing its environment.
+- Backend auth routes match the shared API helper: `POST /api/v1/auth/login` accepts `{email,password}` and returns `access_token`; `GET /api/v1/auth/me` returns the authenticated user profile. The helper attaches `Authorization: Bearer <access_token>`.
+- The backend seed source only creates an `ADMIN` user. It does not seed a veterinarian, receptionist, or owner. The Pharmacy frontend calls backend auth and accepts Admin accounts only, matching its restricted portal access.
+- Frontend portal logins and data are still mostly browser-demo/localStorage flows. The Pharmacy login is the only portal login wired to the API; inventory remains localStorage. A configured API URL alone does not connect the portal data screens.
+- Backend controllers have a global JWT guard, but most resource controllers have no role decorators or owner scoping. Their `GET /owners`, `/pets`, `/appointments`, `/medical-records`, `/prescriptions`, `/payments`, and `/medicines` return broad lists. Do not bind client-facing screens to those list routes until backend role and record ownership filters are enforced.
+- The API uses UUID foreign keys while the frontend demo creates IDs such as `OW-*`, `PET-*`, and `APT-*`. The frontend must load database IDs and lookup records instead of sending those demo IDs.
+- The frontend appointment UI has separate date/time and statuses such as Confirmed/Waiting. The API appointment DTO requires `pet_id`, `vet_id`, `appointment_status_id`, and `appointment_date`, with only an optional `reason`; its seeded appointment status names are Scheduled/Completed/Cancelled/No-Show. The integration needs an agreed status mapping and ISO date/time/timezone format.
+- The API pet DTO needs `owner_id`, `breed_id`, `gender`, `date_of_birth`, and `weight_kg`; the frontend currently has text species/breed and units that can be kg or lbs. Load species/breed UUIDs and convert weight to kg on save.
+- API prescription details only have medicine, dosage, quantity, and unit price. The frontend medicine recommendation form also needs purpose, frequency, instructions, and a required stop date. The backend contract needs those fields before the full feature can be connected without losing data.
+- API medicine records expose name, description, unit price, and stock quantity; Pharmacy UI also stores category, unit, expiry, date added, and supplier. Confirm/add those backend fields before moving the Pharmacy inventory off localStorage.
+- The seed source includes a fixed admin password in source. Rotate it in the deployed service and move demo credentials into environment configuration before public use.
+
+Do not treat local demo records as backend records. Connect one role at a time after CORS, role accounts, authorization, and DTO mappings are confirmed.
 
 ## Front-end connection status
 
@@ -40,7 +57,7 @@ The front end lives in `front end/`. The NestJS API is a separate project. The s
 
 - Standardize role naming across the role enum, create-user DTO, seed data, JWT claims, role decorators, and tests. The reviewed code uses mixed title-case and uppercase role values.
 - Add role and ownership authorization to the data endpoints. The global JWT guard requires sign-in, but many controllers do not specify role restrictions; users must only access records they are allowed to see.
-- Restrict Pharmacy inventory endpoints to administrator accounts on the server. The front-end admin login is only a user-interface gate and must not be the authorization boundary.
+- Restrict Pharmacy inventory endpoints to administrator accounts on the server. A frontend role check must not be the authorization boundary.
 - Avoid using the seeded `admin@vetclinic.com` / `Admin@123` account in a public deployment. Provide safe, resettable test accounts instead.
 - Ensure production has `NODE_ENV=production`, database/JWT settings, migrations applied, and an exact `FRONTEND_URL`. Keep secrets outside source control.
 - Review database TLS settings. `DB_SSL=true` currently sets `rejectUnauthorized: false`; use the hosting provider's verified certificate configuration for production.
