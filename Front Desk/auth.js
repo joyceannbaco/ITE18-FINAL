@@ -64,12 +64,7 @@
     window.PawCareApi.logout();
     localStorage.removeItem(authKey);
     sessionStorage.removeItem(authKey);
-    appShell.hidden = true;
-    loginScreen.hidden = false;
-    document.body.classList.add('auth-page');
-    form.reset();
-    error.hidden = true;
-    document.getElementById('loginEmail').focus();
+    window.location.replace('../index.html?portal=frontdesk');
   }
 
   form.addEventListener('submit', async function (event) {
@@ -158,8 +153,6 @@
     }).catch(function () { setSignedOut(); });
   } else {
     if (forceLogin) setSignedOut();
-    appShell.hidden = true;
-    loginScreen.hidden = false;
-    document.body.classList.add('auth-page');
+    else window.location.replace('../index.html?portal=frontdesk');
   }
 })();

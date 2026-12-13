@@ -2,28 +2,55 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f766e">
-  <title>PawCare · Welcome</title>
+  <title>PawCare · Sign in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="Front%20Desk/styles.css">
-  <style>
-    body{min-height:100vh;background:#f4f7f8;display:grid;place-items:center;padding:24px}.launcher{width:min(820px,100%)}.launcher h1{font:800 30px Manrope,sans-serif;margin:0}.launcher p{color:#64748b;margin:8px 0 22px}.public-link{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;margin:0 0 18px;border-radius:13px;background:#e2f8ef;border:1px solid #c8eee0;text-decoration:none;color:#173c35}.public-link strong{display:block;font:700 16px Manrope,sans-serif}.public-link span{display:block;margin-top:5px;font-size:11px;color:#527069}.public-link b{color:#0f766e;font-size:20px}.launcher-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.launcher-card{display:block;padding:22px;border:1px solid #e2e8f0;border-radius:13px;background:white;color:#17212b;text-decoration:none;box-shadow:0 5px 18px #0f172a0b}.launcher-card:hover,.public-link:hover{border-color:#5eead4;transform:translateY(-2px)}.launcher-card strong{display:block;font:700 17px Manrope,sans-serif}.launcher-card span{display:block;color:#64748b;font-size:12px;margin-top:7px}.launcher-icon{font-size:24px;color:#0f766e;margin-bottom:13px}
-  </style>
+  <link rel="stylesheet" href="login.css">
 </head>
 <body>
-  <main class="launcher">
-    <h1><span class="brand-mark">✦</span> PawCare</h1>
-    <p>Thoughtful veterinary care for every companion.</p>
-    <h2 style="font:700 17px Manrope,sans-serif;margin:26px 0 12px">PawCare portals</h2>
-    <div class="launcher-grid">
-      <a class="launcher-card" href="Front%20Desk/index.html"><div class="launcher-icon">▦</div><strong>Front Desk</strong><span>Clinic dashboard, owners, appointments, and payments</span></a>
-      <a class="launcher-card" href="Clients/index.html"><div class="launcher-icon">🐾</div><strong>Clients</strong><span>Pet profiles, medical records, and appointments</span></a>
-      <a class="launcher-card" href="Doctor/index.html"><div class="launcher-icon">♡</div><strong>Doctor</strong><span>Patient histories, appointments, and medicine recommendations</span></a>
-      <a class="launcher-card" href="Pharmacy/index.html"><div class="launcher-icon">◈</div><strong>Pharmacy</strong><span>Administrator access to medicine inventory</span></a>
-    </div>
+  <main class="auth-layout">
+    <section class="auth-welcome">
+      <a class="auth-brand" href="index.html"><span>✦</span> PawCare</a>
+      <div class="welcome-copy"><span class="welcome-paw">🐾</span><h1>Thoughtful care for<br><strong>every companion.</strong></h1><p>Sign in to continue to your PawCare portal.</p></div>
+      <small>Veterinary care, connected.</small>
+    </section>
+    <section class="auth-content">
+      <form class="auth-card" id="loginForm">
+        <p class="auth-kicker">PAWCARE PORTAL</p>
+        <h2>Welcome back</h2>
+        <p class="auth-description">Choose your portal and sign in.</p>
+        <div class="field"><label for="portalChoice">Portal</label><select id="portalChoice" class="control" required><option value="client">Client</option><option value="doctor">Doctor</option><option value="frontdesk">Front Desk</option><option value="pharmacy">Pharmacist / Pharmacy</option></select></div>
+        <div class="field"><label for="email">Email address</label><input id="email" class="control" name="email" type="email" autocomplete="username" placeholder="you@example.com" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" class="control" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <label class="remember"><input id="remember" type="checkbox" checked> Remember me</label>
+        <p class="message error" id="loginError" role="alert" hidden></p>
+        <button class="primary-button" id="loginSubmit" type="submit">Log in</button>
+        <button class="text-button" id="showRegister" type="button">Create a client account</button>
+      </form>
+
+      <form class="auth-card" id="registerForm" hidden>
+        <button class="back-button" id="backToLogin" type="button">← Back to log in</button>
+        <p class="auth-kicker">CLIENT PORTAL</p>
+        <h2>Create an account</h2>
+        <p class="auth-description">Create your client account to access your pets’ care.</p>
+        <div class="field"><label for="firstName">First name</label><input id="firstName" class="control" name="first_name" maxlength="50" autocomplete="given-name" required></div>
+        <div class="field"><label for="lastName">Last name</label><input id="lastName" class="control" name="last_name" maxlength="50" autocomplete="family-name" required></div>
+        <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" class="control" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" class="control" name="phone_number" maxlength="20" autocomplete="tel" required></div>
+        <div class="field"><label for="address">Home address (optional)</label><input id="address" class="control" name="address" autocomplete="street-address"></div>
+        <div class="field"><label for="registerPassword">Password (at least 8 characters)</label><input id="registerPassword" class="control" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" class="control" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <p class="message error" id="registerError" role="alert" hidden></p>
+        <button class="primary-button" id="registerSubmit" type="submit">Create account</button>
+      </form>
+      <footer>© PawCare · Veterinary care portal</footer>
+    </section>
   </main>
+  <script src="api-config.js?v=shared-login-20261213"></script>
+  <script src="api-client.js?v=shared-login-20261213"></script>
+  <script src="login.js?v=shared-login-20261213"></script>
 </body>
 </html>
