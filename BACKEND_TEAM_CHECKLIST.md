@@ -21,7 +21,7 @@ Do not treat local demo records as backend records. Connect one role at a time a
 
 ## Account feature added in the current workspace
 
-- Public client registration: `POST /api/v1/auth/register` accepts email, password, first name, last name, phone number, and optional address; creates the `Owner` role and linked owner profile in one DB transaction; returns a bearer token and owner profile.
+- Public client registration: the deployed Swagger screenshot lists `POST /api/v1/register`; the local backend copy currently mounts `POST /api/v1/auth/register`. The frontend tries the documented deployed path first and falls back to the local path on 404/405. Both must be public and accept email, password, first name, last name, phone number, and optional address, then create an Owner account/profile and return the agreed token/profile response.
 - Signed-in client profile: `GET /api/v1/owners/me` returns only the owner profile linked to the caller's JWT user ID.
 - Admin employee creation: `POST /api/v1/users` has an Admin role guard in the local backend copy. The Pharmacy frontend no longer exposes employee account creation.
 - Staff self-registration now starts with an email and requested role. `POST /api/v1/auth/staff-requests` creates a pending Doctor, Front Desk, or Pharmacy request; it does not create a login account yet.
@@ -79,6 +79,8 @@ Do not treat local demo records as backend records. Connect one role at a time a
 - Review database TLS settings. `DB_SSL=true` currently sets `rejectUnauthorized: false`; use the hosting provider's verified certificate configuration for production.
 - Confirm appointment conflicts include canceled appointments and enforce the clinic's closed days on the server.
 - The current end-to-end test setup does not apply the production `/api/v1` global prefix. Please test the prefixed routes that the deployed front end will call.
+- The Admin portal uses `GET /api/v1/users`, `POST /api/v1/users`, and `PATCH /api/v1/users/:id` for the user directory, account creation, and inline/bulk role updates. The backend must apply `@Roles('ADMIN')` to all user listing, detail, update, and delete routes; the local backend copy now adds those guards. The frontend-only role gate is not an authorization boundary.
+- Server-wide audit logs, editable system settings, and content-management APIs are not present in the current backend. The Admin portal reports API health, records actions only in this browser, and labels this limitation; add protected server endpoints before treating those functions as system-wide.
 - Confirm whether the backend folder will have its own GitHub repository or be moved into a shared monorepo. It is outside the front-end repository inspected here.
 - The vaccination module/route is spelled `vacinations`; decide whether to preserve that exact API path or correct it before the front end starts using it.
 

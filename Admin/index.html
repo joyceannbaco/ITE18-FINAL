@@ -1,30 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PawCare · Admin approvals</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
+  <title>PawCare · Admin Control Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../login.css"><link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../Front%20Desk/styles.css"><link rel="stylesheet" href="../login.css"><link rel="stylesheet" href="admin.css">
 </head>
-<body class="admin-page">
-  <main class="admin-wrap">
+<body class="admin-page" data-portal="admin">
+  <script src="../portal-gate.js?v=admin-portal-20261213"></script>
+  <section class="admin-login-wrap" id="adminLoginWrap">
     <form class="auth-card admin-login" id="adminLoginForm">
-      <a class="back-button" href="../index.html">← Back to portal login</a>
-      <p class="auth-kicker">PAWCARE ADMIN</p><h2>Staff account requests</h2>
-      <p class="auth-description">Sign in as an administrator to review staff requests and send approval invites.</p>
+      <a class="back-button" href="../index.html">← Back</a>
+      <p class="auth-kicker">PAWCARE ADMIN</p><h2>Admin sign in</h2>
+      <p class="auth-description">Sign in to manage accounts, requests, and clinic workspace settings.</p>
       <div class="field"><label for="adminEmail">Admin email</label><input class="control" id="adminEmail" name="email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="adminPassword">Password</label><input class="control" id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
       <p class="message error" id="adminLoginError" role="alert" hidden></p><button class="primary-button" type="submit">Log in as Admin</button>
     </form>
-    <section class="admin-panel" id="adminPanel" hidden>
-      <header class="admin-header"><div><p class="auth-kicker">PAWCARE ADMIN</p><h1>Staff account requests</h1><p>Approve or reject requests for Doctor, Front Desk, and Pharmacy accounts.</p></div><button class="secondary-button" id="adminLogout" type="button">Log out</button></header>
-      <p class="admin-notice" id="adminNotice" role="status" hidden></p>
-      <div id="requestList" class="request-list"><p>Loading requests…</p></div>
-    </section>
-  </main>
-  <script src="../api-config.js?v=staff-invite-20261213b"></script>
-  <script src="../api-client.js?v=login-handoff-20261213"></script>
-  <script src="admin.js?v=staff-invite-20261213b"></script>
+  </section>
+
+  <div class="app-shell admin-shell" id="adminShell" hidden>
+    <aside class="sidebar admin-sidebar" id="adminSidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">✦</span><span>PawCare</span></a>
+      <div class="nav-label">CONTROL PANEL</div>
+      <nav class="nav-list" aria-label="Admin navigation">
+        <button class="nav-item active" data-admin-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <div class="admin-nav-caption">MANAGEMENT</div>
+        <button class="nav-item" data-admin-page="users"><span class="nav-icon">♙</span>Users &amp; roles</button>
+        <button class="nav-item" data-admin-page="approvals"><span class="nav-icon">✓</span>Staff approvals <span class="admin-nav-count" id="pendingCount" hidden>0</span></button>
+        <button class="nav-item" data-admin-page="data"><span class="nav-icon">▤</span>Content &amp; data</button>
+        <div class="admin-nav-caption">SYSTEM</div>
+        <button class="nav-item" data-admin-page="settings"><span class="nav-icon">⚙</span>Settings &amp; logs</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="user-avatar" id="adminAvatar">AD</span><div><strong id="adminUserName">Administrator</strong><small id="adminUserEmail">Admin workspace</small></div><button class="icon-button signout" id="adminLogout" type="button" aria-label="Log out">↗</button></div>
+    </aside>
+    <main class="main-area admin-main">
+      <header class="topbar"><button class="icon-button menu-toggle" id="adminMenuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumbs" id="adminBreadcrumb">Dashboard</div><div class="top-actions"><span id="adminToday"></span><span class="user-avatar small">AD</span></div></header>
+      <div class="page-wrap" id="adminPage"></div>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=accounts-20261213"></script>
+  <script src="../api-client.js?v=admin-portal-20261213"></script>
+  <script src="admin.js?v=admin-portal-20261213b"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
     doctor: { path: 'Doctor/index.html', role: 'veterinarian' },
     frontdesk: { path: 'Front%20Desk/index.html', role: 'receptionist' },
     pharmacy: { path: 'Pharmacy/index.html', role: 'pharmacist' },
+    admin: { path: 'Admin/index.html', role: 'admin' },
   };
   let staffInviteToken = '';
   let invitePortal = '';
