@@ -1,6 +1,5 @@
 /* Shared appearance controls for the PawCare work portals. */
 .pawcare-appearance-settings{display:grid;gap:12px}
-.pawcare-appearance-settings input[type=range]{width:min(340px,100%);accent-color:#0f766e}
 .pawcare-appearance-settings input[type=checkbox]{width:20px;height:20px;accent-color:#0f766e}
 
 body.dark-mode{background:#0b1220!important;color:#e5edf6!important;color-scheme:dark}

@@ -173,9 +173,6 @@
 
   function applyAppearanceSettings() {
     document.body.classList.toggle('dark-mode', localStorage.getItem('pawcare-dark-mode') === 'true');
-    const scale = Math.max(5, Math.min(100, Number(localStorage.getItem('pawcare-text-size-v3') || 25)));
-    document.documentElement.style.setProperty('--app-scale', '1');
-    if (window.PawCareAppearance) window.PawCareAppearance.setTextSize(scale);
   }
 
   function ensureSettingsButton() {
@@ -196,11 +193,8 @@
     const backdrop = document.getElementById('modalBackdrop');
     if (!modal || !backdrop) return;
     modal.setAttribute('data-appearance-scale-ignore', '');
-    modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Settings</h2><p>Adjust your account and clinic workspace.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Dark mode</strong><p>Use a darker workspace theme.</p></div><input id="darkModeToggle" class="toggle" type="checkbox" aria-label="Dark mode"></div><div class="settings-row"><div><strong>Text size</strong></div><div class="text-scale-controls"><input id="textScaleSlider" type="range" min="5" max="100" step="1" aria-label="Text size" value="25"><strong id="textScaleValue">25%</strong></div></div><div class="settings-row"><div><strong>Password</strong><p>Update the password for this device’s demo account.</p></div><button class="btn" data-password-settings>Change password</button></div><p class="form-note">Appearance preferences are saved on this device.</p>';
+    modal.innerHTML = '<div class="modal-header"><div><h2 id="modalTitle">Settings</h2><p>Adjust your account and clinic workspace.</p></div><button class="icon-button" data-action="close-modal" aria-label="Close">×</button></div><div class="settings-row"><div><strong>Dark mode</strong><p>Use a darker workspace theme.</p></div><input id="darkModeToggle" class="toggle" type="checkbox" aria-label="Dark mode"></div><div class="settings-row"><div><strong>Password</strong><p>Update the password for this device’s demo account.</p></div><button class="btn" data-password-settings>Change password</button></div><p class="form-note">Appearance preferences are saved on this device.</p>';
     modal.querySelector('#darkModeToggle').checked = localStorage.getItem('pawcare-dark-mode') === 'true';
-    const percent = Math.max(5, Math.min(100, Number(localStorage.getItem('pawcare-text-size-v3') || 25)));
-    modal.querySelector('#textScaleSlider').value = String(percent);
-    modal.querySelector('#textScaleValue').textContent = window.PawCareAppearance?.textSizeLabel(percent) || percent + '%';
     backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -221,16 +215,6 @@
     page.querySelectorAll('[data-action="add-medicine"], [data-medicine]').forEach(function (button) {
       button.remove();
     });
-  }
-
-  function updateTextScale(step) {
-    const next = Math.max(5, Math.min(100, Math.round(Number(step))));
-    localStorage.setItem('pawcare-text-size-v3', String(next));
-    if (window.PawCareAppearance) window.PawCareAppearance.setTextSize(next);
-    const value = document.getElementById('textScaleValue');
-    if (value) value.textContent = window.PawCareAppearance?.textSizeLabel(next) || next + '%';
-    const slider = document.getElementById('textScaleSlider');
-    if (slider) slider.value = String(next);
   }
 
   function colorCalendarDays() {
@@ -367,10 +351,6 @@
     if (event.target.closest('#appearanceSettings')) openAppearanceSettings();
     if (event.target.closest('[data-password-settings]')) openPasswordSettings();
     if (event.target.closest('[data-password-back]')) openAppearanceSettings();
-  });
-
-  document.addEventListener('input', function (event) {
-    if (event.target.id === 'textScaleSlider') updateTextScale(event.target.value);
   });
 
   document.addEventListener('submit', async function (event) {
