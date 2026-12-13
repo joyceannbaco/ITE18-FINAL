@@ -14,10 +14,9 @@
       <span class="pharmacy-login-mark">✦ PawCare</span>
       <p class="nav-label">ADMIN ACCESS</p>
       <h1>Pharmacy login</h1>
-      <p>Sign in with an administrator account to open the Pharmacy portal.</p>
-      <label for="pharmacyAdminEmail">Admin email</label><input id="pharmacyAdminEmail" class="input" name="email" type="email" autocomplete="username" required>
+      <p>Enter the Pharmacy portal credentials to continue.</p>
+      <label for="pharmacyAdminUsername">Username</label><input id="pharmacyAdminUsername" class="input" name="username" type="text" autocomplete="username" required>
       <label for="pharmacyAdminPassword">Password</label><input id="pharmacyAdminPassword" class="input" name="password" type="password" autocomplete="current-password" required>
-      <label class="pharmacy-remember"><input type="checkbox" name="remember"> Remember me</label>
       <p class="pharmacy-login-error" id="pharmacyLoginError" role="alert" hidden></p>
       <button class="btn primary" type="submit">Log in to Pharmacy</button>
     </form>
@@ -41,9 +40,7 @@
     </main>
   </div>
   <div id="pharmacyToast" class="pharmacy-toast" aria-live="polite" hidden></div>
-  <script src="../api-config.js"></script>
-  <script src="../api-client.js"></script>
   <script src="../appearance.js?v=no-text-sizing-20261213"></script>
-  <script src="pharmacy.js"></script>
+  <script src="pharmacy.js?v=local-pharmacy-login-20261213"></script>
 </body>
 </html>
