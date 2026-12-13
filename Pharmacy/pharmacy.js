@@ -6,7 +6,7 @@
   function showLogin(){loginScreen.hidden=false;shell.hidden=true;}
   function enterPharmacy(){loginScreen.hidden=true;shell.hidden=false;render();}
   function setLoginError(message){loginError.textContent=message;loginError.hidden=false;}
-  loginForm.addEventListener('submit',function(event){event.preventDefault();loginError.hidden=true;const username=String(loginForm.elements.username.value||'').trim().toLowerCase();const password=loginForm.elements.password.value;if(username==='admin'&&password==='12345'){enterPharmacy();return;}setLoginError('Incorrect username or password.');});
+  loginForm.addEventListener('submit',function(event){event.preventDefault();loginError.hidden=true;const username=String(loginForm.elements.username.value||'').trim().toLowerCase();const password=loginForm.elements.password.value;if(username==='user'&&password==='12345'){enterPharmacy();return;}setLoginError('Incorrect username or password.');});
   showLogin();
   const STORAGE_KEY='pawcare-medicine-inventory';
   const seed=[
