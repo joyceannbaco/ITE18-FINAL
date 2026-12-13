@@ -3,12 +3,13 @@
 
   const darkKey = 'pawcare-dark-mode';
   const sizeKey = 'pawcare-text-size-v3';
+  // Each stop is a fixed ratio of the text's original CSS size.
   const sizeLevels = [
-    { value: 5, factor: 0.72 },
-    { value: 25, factor: 0.82 },
+    { value: 5, factor: 0.05 },
+    { value: 25, factor: 0.25 },
     { value: 50, factor: 1 },
-    { value: 75, factor: 1.15 },
-    { value: 100, factor: 1.3 },
+    { value: 75, factor: 1.25 },
+    { value: 100, factor: 2 },
   ];
   const root = document.documentElement;
   let currentPercent = 25;
