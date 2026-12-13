@@ -4,7 +4,7 @@
   const shell = document.getElementById('adminShell');
   const page = document.getElementById('adminPage');
   const loginError = document.getElementById('adminLoginError');
-  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, createOpen: false, usersError: '', requestsError: '' };
+  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, usersError: '', requestsError: '' };
   const titles = { dashboard: 'Dashboard', users: 'Users & roles', approvals: 'Staff approvals', data: 'Content & data', settings: 'Settings & logs' };
   const roleLabels = { Admin: 'Admin', Administrator: 'Admin', Owner: 'Client', Veterinarian: 'Doctor', Receptionist: 'Front Desk', Pharmacist: 'Pharmacy' };
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -69,7 +69,7 @@
       ['Client accounts', users.filter(user => user.role === 'Owner').length, 'Registered clients'],
       ['Awaiting approval', pendingRequests(), 'Staff requests'],
     ];
-    return `${pageHeading('Dashboard', 'Administrator overview of PawCare accounts and staff requests.', '<button class="btn primary" data-admin-action="new-user">＋ Create account</button>')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}${state.requestsError ? `<p class="admin-notice error">Staff request service: ${escapeHtml(state.requestsError)}</p>` : ''}
+    return `${pageHeading('Dashboard', 'Administrator overview of PawCare accounts and staff requests.')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}${state.requestsError ? `<p class="admin-notice error">Staff request service: ${escapeHtml(state.requestsError)}</p>` : ''}
       <div class="grid stats-grid admin-stats">${cards.map(([label, value, foot]) => `<article class="stat-card"><div class="stat-top"><span class="stat-icon">▦</span><span class="badge">Live</span></div><div class="stat-label">${escapeHtml(label)}</div><div class="stat-value">${value}</div><small>${escapeHtml(foot)}</small></article>`).join('')}</div>
       <div class="dashboard-grid admin-dashboard-grid"><section class="card admin-card"><div class="card-head"><div><h2 class="card-title">Accounts by role</h2><p class="card-subtitle">Current accounts from the API</p></div><button class="link-button" data-admin-page="users">Manage users →</button></div><div class="admin-role-chart">${roleCounts.map(item => `<div class="admin-bar-row"><span>${escapeHtml(roleLabels[item.role])}</span><div class="admin-bar-track"><i style="width:${Math.max(item.count ? 8 : 0, Math.round(item.count / max * 100))}%"></i></div><strong>${item.count}</strong></div>`).join('')}</div></section>
       <section class="card admin-card"><div class="card-head"><div><h2 class="card-title">Needs attention</h2><p class="card-subtitle">Open admin workflows</p></div></div><button class="admin-alert-row" data-admin-page="approvals"><span class="admin-alert-icon">!</span><span><strong>${pendingRequests()} staff requests</strong><small>Review account access requests</small></span><b>→</b></button><div class="admin-alert-row static"><span class="admin-alert-icon blue">↗</span><span><strong>API and data services</strong><small>Check availability under Settings &amp; logs</small></span></div></section>
@@ -78,11 +78,11 @@
   function usersPage() {
     const users = displayedUsers();
     const roles = [...new Set(state.users.map(user => user.role).filter(Boolean))].sort();
-    return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.', '<button class="btn primary" data-admin-action="new-user">＋ Create account</button>')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
-      <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(roleLabels[role] || role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button><button class="btn outline" data-admin-action="new-user">＋ Add user</button></div>
+    return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
+      <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(roleLabels[role] || role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button></div>
       <div class="admin-selection-bar"><span>${users.length} account(s) shown</span><span>Roles are fixed by account type.</span></div>
       <div class="table-wrap"><table class="data-table admin-users-table"><thead><tr><th><button class="sort-button" data-sort="email">Account ↕</button></th><th><button class="sort-button" data-sort="role">Role ↕</button></th><th>Status</th><th><button class="sort-button" data-sort="created_at">Created ↕</button></th></tr></thead><tbody>${users.length ? users.map(user => `<tr><td><strong>${escapeHtml([user.first_name, user.last_name].filter(Boolean).join(' ') || user.email)}</strong><small class="admin-secondary">${escapeHtml(user.email)}</small></td><td><span class="role-chip">${escapeHtml(accountRole(user))}${user.user_id === state.profile?.user_id ? ' · You' : ''}</span></td><td><span class="account-state ${user.is_active === false ? 'inactive' : ''}">${user.is_active === false ? 'Inactive' : 'Active'}</span></td><td>${escapeHtml(dateText(user.created_at))}</td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty-cell">No accounts match these filters.</td></tr>'}</tbody></table></div></section>
-      <section class="card admin-card admin-create-card" id="createUserCard" ${state.createOpen ? '' : 'hidden'}><div class="card-head"><div><h2 class="card-title">Create an account</h2><p class="card-subtitle">Create a login for a clinic role. Staff can also request access from the shared login page.</p></div><button class="icon-button" data-admin-action="close-create" aria-label="Close">×</button></div><form id="createUserForm" class="admin-create-form"><label>Email<input class="input" name="email" type="email" maxlength="100" required></label><label>Temporary password<input class="input" name="password" type="password" minlength="6" required></label><label>Role<select class="input" name="role" required><option value="Receptionist">Front Desk</option><option value="Veterinarian">Doctor</option><option value="Pharmacist">Pharmacy</option><option value="Owner">Client</option></select></label><div class="admin-form-actions"><button class="btn outline" type="button" data-admin-action="close-create">Cancel</button><button class="btn primary" type="submit">Create account</button></div></form></section>`;
+      `;
   }
   function approvalsPage() {
     const requests = state.requests;
@@ -142,7 +142,7 @@
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); link.download = 'pawcare-users.csv'; link.click(); URL.revokeObjectURL(link.href);
     audit('Exported user list', `${rows.length} account records`);
   }
-  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.createOpen = false; state.query = ''; render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
+  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.query = ''; render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
 
   loginForm.addEventListener('submit', async event => {
     event.preventDefault(); loginError.hidden = true;
@@ -157,8 +157,6 @@
     if (event.target.closest('#adminLogout')) { window.PawCareApi.logout(); window.location.replace('../index.html'); return; }
     if (event.target.closest('#adminMenuToggle')) { document.getElementById('adminSidebar').classList.toggle('open'); return; }
     const action = event.target.closest('[data-admin-action]')?.dataset.adminAction;
-    if (action === 'new-user') { state.current = 'users'; state.createOpen = true; state.query = ''; render(); refreshData(); const card = document.getElementById('createUserCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    if (action === 'close-create') { state.createOpen = false; render(); }
     if (action === 'export') downloadCsv();
     if (action === 'refresh') { await fetchRequests(); render(); }
     if (action === 'refresh-data') { await Promise.allSettled([fetchUsers(), fetchContentCounts()]); render(); }
@@ -178,16 +176,6 @@
   document.addEventListener('input', event => { if (event.target.id === 'userSearch') { state.query = event.target.value; const cursor = state.query.length; render(); const input = document.getElementById('userSearch'); input.focus(); input.setSelectionRange(cursor, cursor); } });
   document.addEventListener('change', event => {
     if (event.target.id === 'roleFilter') { state.role = event.target.value; render(); }
-  });
-  document.addEventListener('submit', async event => {
-    if (event.target.id !== 'createUserForm') return;
-    event.preventDefault(); const form = event.target, data = new FormData(form), button = form.querySelector('button[type="submit"]'); button.disabled = true;
-    try {
-      const created = await window.PawCareApi.create('users', { email: String(data.get('email')).trim().toLowerCase(), password: data.get('password'), role: data.get('role') });
-      audit('Created user account', `${data.get('email')} · ${roleLabels[data.get('role')] || data.get('role')}`);
-      form.reset(); state.createOpen = false; await refreshData(); setNotice('Account created successfully.', 'success');
-    } catch (error) { setNotice(error.message || 'Could not create the account.', 'error'); }
-    finally { button.disabled = false; }
   });
   document.addEventListener('DOMContentLoaded', async () => {
     if (!window.PawCareApi.getToken()) return;
