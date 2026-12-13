@@ -4,15 +4,9 @@
   const shell = document.getElementById('adminShell');
   const page = document.getElementById('adminPage');
   const loginError = document.getElementById('adminLoginError');
-  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, selected: new Set(), health: null, createOpen: false, roleEdits: {}, usersError: '', requestsError: '' };
+  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, createOpen: false, usersError: '', requestsError: '' };
   const titles = { dashboard: 'Dashboard', users: 'Users & roles', approvals: 'Staff approvals', data: 'Content & data', settings: 'Settings & logs' };
   const roleLabels = { Admin: 'Admin', Administrator: 'Admin', Owner: 'Client', Veterinarian: 'Doctor', Receptionist: 'Front Desk', Pharmacist: 'Pharmacy' };
-  const editableRoles = ['Owner', 'Veterinarian', 'Receptionist', 'Pharmacist', 'Admin'];
-  function roleSelect(value, id, bulk = false) {
-    const selectedRole = editableRoles.find(role => role.toLowerCase() === String(value || '').toLowerCase()) || 'Owner';
-    return `<select class="admin-inline-select" ${bulk ? 'id="bulkRole"' : `data-role-edit="${escapeHtml(id)}"`}>${editableRoles.map(role => `<option value="${role}" ${role === selectedRole ? 'selected' : ''}>${escapeHtml(roleLabels[role])}</option>`).join('')}</select>`;
-  }
-
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
   const dateText = value => { const date = value ? new Date(value) : null; return date && !Number.isNaN(date.valueOf()) ? date.toLocaleDateString() : '—'; };
   const normalize = value => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.users) ? value.users : Array.isArray(value?.requests) ? value.requests : [];
@@ -84,11 +78,10 @@
   function usersPage() {
     const users = displayedUsers();
     const roles = [...new Set(state.users.map(user => user.role).filter(Boolean))].sort();
-    const selected = users.filter(user => state.selected.has(user.user_id)).length;
     return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.', '<button class="btn primary" data-admin-action="new-user">＋ Create account</button>')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
       <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(roleLabels[role] || role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button><button class="btn outline" data-admin-action="new-user">＋ Add user</button></div>
-      <div class="admin-selection-bar"><span>${selected} selected · ${users.length} shown</span><div class="admin-bulk-tools">${roleSelect('Receptionist', '', true)}<button class="btn outline" data-admin-action="bulk-role" ${selected ? '' : 'disabled'}>Set role for selected</button><button class="link-button" data-admin-action="clear-selection">Clear selection</button></div></div>
-      <div class="table-wrap"><table class="data-table admin-users-table"><thead><tr><th><input type="checkbox" id="selectVisible" aria-label="Select visible users"></th><th><button class="sort-button" data-sort="email">Account ↕</button></th><th><button class="sort-button" data-sort="role">Role ↕</button></th><th>Status</th><th><button class="sort-button" data-sort="created_at">Created ↕</button></th></tr></thead><tbody>${users.length ? users.map(user => `<tr><td><input type="checkbox" data-user-select="${escapeHtml(user.user_id)}" ${state.selected.has(user.user_id) ? 'checked' : ''} aria-label="Select ${escapeHtml(user.email)}"></td><td><strong>${escapeHtml([user.first_name, user.last_name].filter(Boolean).join(' ') || user.email)}</strong><small class="admin-secondary">${escapeHtml(user.email)}</small></td><td>${user.user_id === state.profile?.user_id ? `<span class="role-chip">${escapeHtml(accountRole(user))} · You</span>` : `<div class="admin-inline-role">${roleSelect(user.role, user.user_id)}<button class="admin-inline-save" data-admin-action="save-role" data-user-id="${escapeHtml(user.user_id)}">Save</button></div>`}</td><td><span class="account-state ${user.is_active === false ? 'inactive' : ''}">${user.is_active === false ? 'Inactive' : 'Active'}</span></td><td>${escapeHtml(dateText(user.created_at))}</td></tr>`).join('') : '<tr><td colspan="5" class="admin-empty-cell">No accounts match these filters.</td></tr>'}</tbody></table></div></section>
+      <div class="admin-selection-bar"><span>${users.length} account(s) shown</span><span>Roles are fixed by account type.</span></div>
+      <div class="table-wrap"><table class="data-table admin-users-table"><thead><tr><th><button class="sort-button" data-sort="email">Account ↕</button></th><th><button class="sort-button" data-sort="role">Role ↕</button></th><th>Status</th><th><button class="sort-button" data-sort="created_at">Created ↕</button></th></tr></thead><tbody>${users.length ? users.map(user => `<tr><td><strong>${escapeHtml([user.first_name, user.last_name].filter(Boolean).join(' ') || user.email)}</strong><small class="admin-secondary">${escapeHtml(user.email)}</small></td><td><span class="role-chip">${escapeHtml(accountRole(user))}${user.user_id === state.profile?.user_id ? ' · You' : ''}</span></td><td><span class="account-state ${user.is_active === false ? 'inactive' : ''}">${user.is_active === false ? 'Inactive' : 'Active'}</span></td><td>${escapeHtml(dateText(user.created_at))}</td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty-cell">No accounts match these filters.</td></tr>'}</tbody></table></div></section>
       <section class="card admin-card admin-create-card" id="createUserCard" ${state.createOpen ? '' : 'hidden'}><div class="card-head"><div><h2 class="card-title">Create an account</h2><p class="card-subtitle">Create a login for a clinic role. Staff can also request access from the shared login page.</p></div><button class="icon-button" data-admin-action="close-create" aria-label="Close">×</button></div><form id="createUserForm" class="admin-create-form"><label>Email<input class="input" name="email" type="email" maxlength="100" required></label><label>Temporary password<input class="input" name="password" type="password" minlength="6" required></label><label>Role<select class="input" name="role" required><option value="Receptionist">Front Desk</option><option value="Veterinarian">Doctor</option><option value="Pharmacist">Pharmacy</option><option value="Owner">Client</option></select></label><div class="admin-form-actions"><button class="btn outline" type="button" data-admin-action="close-create">Cancel</button><button class="btn primary" type="submit">Create account</button></div></form></section>`;
   }
   function approvalsPage() {
@@ -143,14 +136,13 @@
     await enterAdmin(profile);
   }
   function downloadCsv() {
-    const selected = displayedUsers().filter(user => state.selected.has(user.user_id));
-    const rows = selected.length ? selected : displayedUsers();
+    const rows = displayedUsers();
     const quote = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
     const csv = [['ID', 'Email', 'First name', 'Last name', 'Role', 'Status', 'Created'], ...rows.map(user => [user.user_id, user.email, user.first_name, user.last_name, user.role, user.is_active === false ? 'Inactive' : 'Active', user.created_at])].map(row => row.map(quote).join(',')).join('\r\n');
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); link.download = 'pawcare-users.csv'; link.click(); URL.revokeObjectURL(link.href);
     audit('Exported user list', `${rows.length} account records`);
   }
-  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.createOpen = false; state.query = ''; state.selected.clear(); render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
+  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.createOpen = false; state.query = ''; render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
 
   loginForm.addEventListener('submit', async event => {
     event.preventDefault(); loginError.hidden = true;
@@ -167,29 +159,10 @@
     const action = event.target.closest('[data-admin-action]')?.dataset.adminAction;
     if (action === 'new-user') { state.current = 'users'; state.createOpen = true; state.query = ''; render(); refreshData(); const card = document.getElementById('createUserCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (action === 'close-create') { state.createOpen = false; render(); }
-    if (action === 'clear-selection') { state.selected.clear(); render(); }
     if (action === 'export') downloadCsv();
     if (action === 'refresh') { await fetchRequests(); render(); }
     if (action === 'refresh-data') { await Promise.allSettled([fetchUsers(), fetchContentCounts()]); render(); }
     if (action === 'health') { try { await window.PawCareApi.checkHealth(); state.health = true; } catch (_) { state.health = false; } audit('Checked API connection', state.health ? 'Connected' : 'Unavailable'); render(); }
-    if (action === 'save-role') {
-      const id = event.target.closest('[data-user-id]')?.dataset.userId;
-      const role = state.roleEdits[id] || page.querySelector(`[data-role-edit="${CSS.escape(id)}"]`)?.value;
-      if (id && role) {
-        try { await window.PawCareApi.update('users/' + encodeURIComponent(id), { role }); audit('Changed account role', `${id} · ${roleLabels[role] || role}`); await refreshData(); setNotice('Account role updated.', 'success'); }
-        catch (error) { setNotice(error.message || 'Could not update this role.', 'error'); }
-      }
-    }
-    if (action === 'bulk-role') {
-      const role = document.getElementById('bulkRole')?.value;
-      const ids = [...state.selected].filter(id => id !== state.profile?.user_id);
-      try {
-        const results = await Promise.allSettled(ids.map(id => window.PawCareApi.update('users/' + encodeURIComponent(id), { role })));
-        const failures = results.filter(result => result.status === 'rejected').length;
-        audit('Applied role to selected accounts', `${ids.length - failures} updated to ${roleLabels[role] || role}`);
-        await refreshData(); setNotice(`${ids.length - failures} account(s) updated${failures ? `; ${failures} failed` : ''}. Your own admin account was skipped.`, failures ? 'error' : 'success');
-      } catch (error) { setNotice(error.message || 'Could not apply the role.', 'error'); }
-    }
     const sortButton = event.target.closest('[data-sort]'); if (sortButton) { const key = sortButton.dataset.sort; state.direction = state.sort === key ? -state.direction : 1; state.sort = key; render(); }
     const requestButton = event.target.closest('[data-request-action]');
     if (requestButton) {
@@ -205,9 +178,6 @@
   document.addEventListener('input', event => { if (event.target.id === 'userSearch') { state.query = event.target.value; const cursor = state.query.length; render(); const input = document.getElementById('userSearch'); input.focus(); input.setSelectionRange(cursor, cursor); } });
   document.addEventListener('change', event => {
     if (event.target.id === 'roleFilter') { state.role = event.target.value; render(); }
-    if (event.target.matches('[data-role-edit]')) state.roleEdits[event.target.dataset.roleEdit] = event.target.value;
-    if (event.target.id === 'selectVisible') { displayedUsers().forEach(user => event.target.checked ? state.selected.add(user.user_id) : state.selected.delete(user.user_id)); render(); }
-    const selected = event.target.closest('[data-user-select]'); if (selected) { selected.checked ? state.selected.add(selected.dataset.userSelect) : state.selected.delete(selected.dataset.userSelect); render(); }
   });
   document.addEventListener('submit', async event => {
     if (event.target.id !== 'createUserForm') return;
