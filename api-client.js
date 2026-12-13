@@ -39,7 +39,7 @@
     const normalizedPath = String(path || '').replace(/^\/+/, '');
     const url = baseUrl + prefix + (normalizedPath ? '/' + normalizedPath : '');
     const headers = new Headers(options && options.headers ? options.headers : {});
-    const token = getToken();
+    const token = options && options.anonymous ? '' : getToken();
     if (token) headers.set('Authorization', 'Bearer ' + token);
 
     const hasBody = options && options.body !== undefined && options.body !== null;
@@ -49,8 +49,10 @@
 
     let response;
     try {
+      const fetchOptions = { ...(options || {}) };
+      delete fetchOptions.anonymous;
       response = await fetch(url, {
-        ...options,
+        ...fetchOptions,
         headers,
         body: hasBody && typeof options.body !== 'string' && !(options.body instanceof FormData)
           ? JSON.stringify(options.body)
@@ -98,10 +100,10 @@
     try {
       // The deployed Swagger lists /register, while the local backend copy
       // mounts registration under /auth/register. Support both route layouts.
-      result = await request('register', { method: 'POST', body: ownerDetails });
+      result = await request('register', { method: 'POST', body: ownerDetails, anonymous: true });
     } catch (error) {
       if (error.status !== 404 && error.status !== 405) throw error;
-      result = await request('auth/register', { method: 'POST', body: ownerDetails });
+      result = await request('auth/register', { method: 'POST', body: ownerDetails, anonymous: true });
     }
     if (!result || typeof result.access_token !== 'string' || !result.access_token) {
       throw new Error('The account registration response did not include access_token.');
