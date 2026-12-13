@@ -63,19 +63,48 @@
       headers.set('Content-Type', 'application/json');
     }
 
+    const fetchOptions = { ...(options || {}) };
+    delete fetchOptions.anonymous;
+    const method = String(fetchOptions.method || 'GET').toUpperCase();
+    const canRetry = method === 'GET' || normalizedPath === 'auth/login';
+    const retryDelays = canRetry ? [1200, 3000, 6000, 10000, 15000] : [];
     let response;
-    try {
-      const fetchOptions = { ...(options || {}) };
-      delete fetchOptions.anonymous;
-      response = await fetch(url, {
-        ...fetchOptions,
-        headers,
-        body: hasBody && typeof options.body !== 'string' && !(options.body instanceof FormData)
-          ? JSON.stringify(options.body)
-          : options && options.body,
-      });
-    } catch (error) {
-      throw new Error('Could not reach the PawCare API. Check the API URL, server status, and CORS settings.');
+    let networkFailed = false;
+    let serviceWaking = false;
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        response = await fetch(url, {
+          ...fetchOptions,
+          headers,
+          body: hasBody && typeof options.body !== 'string' && !(options.body instanceof FormData)
+            ? JSON.stringify(options.body)
+            : options && options.body,
+        });
+        networkFailed = false;
+        const responseType = response.headers.get('content-type') || '';
+        serviceWaking = response.ok && responseType.includes('text/html');
+      } catch (_) {
+        networkFailed = true;
+      }
+
+      const isTransientResponse = response && ([502, 503, 504].includes(response.status) || serviceWaking);
+      if ((!networkFailed && !isTransientResponse) || attempt >= retryDelays.length) break;
+      if (response && isTransientResponse) {
+        try { await response.body?.cancel(); } catch (_) {}
+      }
+      await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+    }
+
+    if (networkFailed) {
+      throw new Error(canRetry
+        ? 'The PawCare API is waking up or temporarily unreachable. Wait a moment, then try again. If it continues, check the API URL, server status, and CORS settings.'
+        : 'Could not reach the PawCare API. Check the API URL, server status, and CORS settings.');
+    }
+    if (serviceWaking) {
+      throw new Error('The PawCare API is still starting. Wait a moment and try signing in again.');
+    }
+    if (response && [502, 503, 504].includes(response.status) && canRetry) {
+      throw new Error('The PawCare API is still starting. Wait a moment and try signing in again.');
     }
 
     const contentType = response.headers.get('content-type') || '';

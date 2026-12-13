@@ -50,6 +50,7 @@
     loginError.hidden = true;
     const submit = document.getElementById('loginSubmit');
     submit.disabled = true;
+    submit.textContent = 'Connecting…';
     try {
       const profile = await window.PawCareApi.login(loginForm.elements.email.value, loginForm.elements.password.value, document.getElementById('remember').checked);
       const role = window.PawCareApi.normalizeRole(profile && profile.role);
@@ -65,6 +66,7 @@
       loginError.hidden = false;
     } finally {
       submit.disabled = false;
+      submit.textContent = 'Log in';
     }
   });
 
@@ -158,6 +160,7 @@
   staffInviteToken = params.get('staffInvite') || '';
   const requestedPortal = params.get('portal');
   if (requestedPortal && portalRoutes[requestedPortal]) portalChoice.value = requestedPortal;
+  if (!staffInviteToken) window.PawCareApi.checkHealth().catch(() => {});
   if (staffInviteToken) {
     showCard(staffInviteForm);
     window.PawCareApi.getStaffInvite(staffInviteToken).then(invite => {
