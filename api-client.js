@@ -157,7 +157,7 @@
     }
     storeToken(result.access_token, Boolean(remember));
     if (!result.owner) {
-      const linkedOwner = await request('owner');
+      const linkedOwner = await request('owner/me');
       result.owner = linkedOwner && linkedOwner.data ? linkedOwner.data : linkedOwner;
     }
     if (!result.owner || !result.owner.owner_id) {
@@ -218,7 +218,7 @@
     getStaffInvite,
     completeStaffInvite,
     getProfile: function () { return request('auth/me').then(normalizeProfile); },
-    getOwnerProfile: function () { return request('owner').then(function (owner) { return owner && owner.data ? owner.data : owner; }); },
+    getOwnerProfile: function () { return request('owner/me').then(function (owner) { return owner && owner.data ? owner.data : owner; }); },
     normalizeRole,
     checkHealth: function () { return request('health'); },
     get,
