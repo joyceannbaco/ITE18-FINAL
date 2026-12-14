@@ -156,6 +156,14 @@
       throw new Error('The account registration response did not include access_token.');
     }
     storeToken(result.access_token, Boolean(remember));
+    if (!result.owner) {
+      const linkedOwner = await request('owners/me');
+      result.owner = linkedOwner && linkedOwner.data ? linkedOwner.data : linkedOwner;
+    }
+    if (!result.owner || !result.owner.owner_id) {
+      clearToken();
+      throw new Error('The account was created, but the API did not return a linked client profile. Ask the backend team to create or link an Owner record for this account.');
+    }
     return result;
   }
 
