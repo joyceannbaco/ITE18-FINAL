@@ -100,6 +100,10 @@
         address: String(data.get('address') || '').trim(),
       }, true);
       if (!result.owner) throw new Error('The registration response did not include your client profile.');
+      try {
+        sessionStorage.setItem('pawcare-client-login-handoff', JSON.stringify({ email: result.user?.email || data.get('email'), owner: result.owner }));
+        sessionStorage.setItem('pawcare-client-account-created', '1');
+      } catch (_) {}
       openPortal('client');
     } catch (error) {
       clientError.textContent = error.message || 'Unable to create the client account.';
