@@ -159,7 +159,7 @@
   }
 
   function requestStaffAccount(requestDetails) {
-    return create('auth/staff-requests', requestDetails);
+    return create('staff-requests', requestDetails);
   }
 
   function getStaffInvite(token) {
