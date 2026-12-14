@@ -190,7 +190,7 @@
       const email = String(data.get('email')).trim().toLowerCase();
       const role = String(data.get('role'));
       const accountDetails = { email, password: data.get('password'), role };
-      await window.PawCareApi.create('register', accountDetails);
+      await window.PawCareApi.create('auth/staff', accountDetails);
       audit('Created staff account', `${email} · ${roleLabels[role] || role}`);
       form.reset();
       state.createOpen = false;
