@@ -145,9 +145,11 @@
       anonymous: true,
     });
     if (!result || typeof result !== 'object') throw new Error('The API login response was empty.');
-    if (typeof result.access_token === 'string' && result.access_token) storeToken(result.access_token, Boolean(remember));
+    const hasToken = typeof result.access_token === 'string' && Boolean(result.access_token);
+    if (hasToken) storeToken(result.access_token, Boolean(remember));
     else clearToken();
-    const source = result.data && typeof result.data === 'object' ? result.data : result;
+    const authenticated = hasToken ? await request('auth/me') : result;
+    const source = authenticated.data && typeof authenticated.data === 'object' ? authenticated.data : authenticated;
     const returnedProfile = findNestedValue(source, 'profile', 0) || findNestedValue(source, 'owner', 0) || null;
     const account = normalizeProfile(source.user || source);
     const role = account.role || findNestedValue(source, 'role', 0) || (findNestedValue(source, 'owner_id', 0) ? 'Owner' : '');
