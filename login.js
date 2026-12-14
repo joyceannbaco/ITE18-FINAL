@@ -57,13 +57,13 @@
         } catch (error) {
           if (error.status === 404 || error.status === 403) {
             window.PawCareApi.logout();
-            throw new Error('This email has no linked client profile. Contact the clinic team to link a client account.');
+            throw new Error('This email has no linked client profile.');
           }
           throw error;
         }
         if (!owner || !owner.owner_id) {
           window.PawCareApi.logout();
-          throw new Error('This email has no linked client profile. Contact the clinic team to link a client account.');
+          throw new Error('This email has no linked client profile.');
         }
         try {
           sessionStorage.setItem('pawcare-client-login-handoff', JSON.stringify({ email: profile.email || loginForm.elements.email.value.trim().toLowerCase(), owner }));
