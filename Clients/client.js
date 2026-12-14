@@ -123,10 +123,9 @@
   const handoffKey='pawcare-client-login-handoff';
   let handoff=null;
   try{handoff=JSON.parse(sessionStorage.getItem(handoffKey)||'null');sessionStorage.removeItem(handoffKey);}catch(_){}
-  if(window.PawCareApi.getToken()){
-    if(handoff?.owner?.owner_id){loadOwnerIntoPortal(handoff.email,handoff.owner);}
-    else window.PawCareApi.getProfile().then(async profile=>{if(window.PawCareApi.normalizeRole(profile?.role)!=='owner')throw new Error('This account is not a client account.');const owner=await window.PawCareApi.getOwnerProfile();if(!owner||!owner.owner_id)throw new Error('This account has no linked client profile.');await loadOwnerIntoPortal(profile.email,owner);}).catch(failure=>{window.PawCareApi.logout();localStorage.removeItem(sessionKey);sessionStorage.removeItem(sessionKey);window.location.replace('../index.html?portal=client&reason='+encodeURIComponent(failure.message||'Please sign in again.'));});
-  }else{window.location.replace('../index.html?portal=client');}
+  if(handoff?.owner?.owner_id){loadOwnerIntoPortal(handoff.email,handoff.owner);}
+  else if(window.PawCareApi.getToken())window.PawCareApi.getProfile().then(async profile=>{if(window.PawCareApi.normalizeRole(profile?.role)!=='owner')throw new Error('This account is not a client account.');const owner=await window.PawCareApi.getOwnerProfile();if(!owner||!owner.owner_id)throw new Error('This account has no linked client profile.');await loadOwnerIntoPortal(profile.email,owner);}).catch(failure=>{window.PawCareApi.logout();localStorage.removeItem(sessionKey);sessionStorage.removeItem(sessionKey);window.location.replace('../index.html?portal=client&reason='+encodeURIComponent(failure.message||'Please sign in again.'));});
+  else window.location.replace('../index.html?portal=client');
   function readPortalList(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
   function readPortalObject(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
   function savePortalList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}}

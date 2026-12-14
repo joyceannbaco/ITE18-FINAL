@@ -134,11 +134,11 @@
       body: { email: String(email || '').trim().toLowerCase(), password },
       anonymous: true,
     });
-    if (!result || typeof result.access_token !== 'string' || !result.access_token) {
-      throw new Error('The API login response did not include access_token.');
-    }
-    storeToken(result.access_token, Boolean(remember));
-    return request('auth/me').then(normalizeProfile);
+    if (!result || typeof result !== 'object') throw new Error('The API login response was empty.');
+    if (typeof result.access_token === 'string' && result.access_token) storeToken(result.access_token, Boolean(remember));
+    else clearToken();
+    const account = normalizeProfile(result.user || result);
+    return { ...account, profile: result.profile || null, owner: result.owner || (result.profile?.owner_id ? result.profile : null) };
   }
 
   async function registerOwner(ownerDetails, remember) {
@@ -152,19 +152,26 @@
       if (error.status !== 404 && error.status !== 405) throw error;
       result = await request('auth/register', { method: 'POST', body: clientDetails, anonymous: true });
     }
-    if (!result || typeof result.access_token !== 'string' || !result.access_token) {
-      throw new Error('The account registration response did not include access_token.');
-    }
-    storeToken(result.access_token, Boolean(remember));
+    if (!result || typeof result !== 'object') throw new Error('The account registration response was empty.');
+    if (typeof result.access_token === 'string' && result.access_token) storeToken(result.access_token, Boolean(remember));
+    else clearToken();
+    if (!result.owner && result.profile?.owner_id) result.owner = result.profile;
     if (!result.owner) {
-      const linkedOwner = await request('owner/me');
-      result.owner = linkedOwner && linkedOwner.data ? linkedOwner.data : linkedOwner;
+      if (getToken()) result.owner = await getOwnerProfile();
     }
     if (!result.owner || !result.owner.owner_id) {
       clearToken();
       throw new Error('The account was created, but the API did not return a linked client profile. Ask the backend team to create or link an Owner record for this account.');
     }
     return result;
+  }
+
+  async function getOwnerProfile() {
+    const profile = normalizeProfile(await request('auth/me'));
+    const response = await get('owners');
+    const owners = Array.isArray(response) ? response : Array.isArray(response?.data) ? response.data : Array.isArray(response?.owners) ? response.owners : [];
+    const userId = profile.user_id || profile.id;
+    return owners.find(owner => String(owner.user_id || '') === String(userId || '')) || null;
   }
 
   function getStaffInvite(token) {
@@ -218,7 +225,7 @@
     getStaffInvite,
     completeStaffInvite,
     getProfile: function () { return request('auth/me').then(normalizeProfile); },
-    getOwnerProfile: function () { return request('owner/me').then(function (owner) { return owner && owner.data ? owner.data : owner; }); },
+    getOwnerProfile,
     normalizeRole,
     checkHealth: function () { return request('health'); },
     get,

@@ -51,15 +51,17 @@
         throw new Error('This account does not have access to the selected portal. Choose the portal that matches your account.');
       }
       if (selectedPortal === 'client') {
-        let owner;
-        try {
-          owner = await window.PawCareApi.getOwnerProfile();
-        } catch (error) {
-          if (error.status === 404 || error.status === 403) {
-            window.PawCareApi.logout();
-            throw new Error('This email has no linked client profile.');
+        let owner = profile.owner || (profile.profile?.owner_id ? profile.profile : null);
+        if (!owner && window.PawCareApi.getToken()) {
+          try {
+            owner = await window.PawCareApi.getOwnerProfile();
+          } catch (error) {
+            if (error.status === 404 || error.status === 403) {
+              window.PawCareApi.logout();
+              throw new Error('This email has no linked client profile.');
+            }
+            throw error;
           }
-          throw error;
         }
         if (!owner || !owner.owner_id) {
           window.PawCareApi.logout();
