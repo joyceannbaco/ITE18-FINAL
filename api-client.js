@@ -137,8 +137,11 @@
     if (!result || typeof result !== 'object') throw new Error('The API login response was empty.');
     if (typeof result.access_token === 'string' && result.access_token) storeToken(result.access_token, Boolean(remember));
     else clearToken();
-    const account = normalizeProfile(result.user || result);
-    return { ...account, profile: result.profile || null, owner: result.owner || (result.profile?.owner_id ? result.profile : null) };
+    const source = result.data && typeof result.data === 'object' ? result.data : result;
+    const returnedProfile = source.profile || source.owner || null;
+    const account = normalizeProfile(source.user || source);
+    const role = account.role || returnedProfile?.role || (returnedProfile?.owner_id ? 'Owner' : '');
+    return { ...account, role, profile: returnedProfile, owner: source.owner || (returnedProfile?.owner_id ? returnedProfile : null) };
   }
 
   async function registerOwner(ownerDetails, remember) {

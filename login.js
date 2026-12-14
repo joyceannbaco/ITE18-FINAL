@@ -43,12 +43,13 @@
     submit.textContent = 'Connecting…';
     try {
       const profile = await window.PawCareApi.login(loginForm.elements.email.value, loginForm.elements.password.value, document.getElementById('remember').checked);
-      const role = window.PawCareApi.normalizeRole(profile && profile.role);
+      const roleValue = profile?.role || profile?.profile?.role || profile?.owner?.role || (profile?.owner?.owner_id || profile?.profile?.owner_id ? 'Owner' : '');
+      const role = window.PawCareApi.normalizeRole(roleValue);
       const selectedPortal = portalChoice.value;
       const allowed = role === portalRoutes[selectedPortal].role;
       if (!allowed) {
         window.PawCareApi.logout();
-        throw new Error('This account does not have access to the selected portal. Choose the portal that matches your account.');
+        throw new Error(`This account is registered as ${roleValue || 'an unknown role'}, but ${portalChoice.selectedOptions[0]?.textContent || 'the selected portal'} requires a different role.`);
       }
       if (selectedPortal === 'client') {
         let owner = profile.owner || (profile.profile?.owner_id ? profile.profile : null);
