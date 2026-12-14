@@ -158,10 +158,6 @@
     return result;
   }
 
-  function requestStaffAccount(requestDetails) {
-    return create('staff-requests', requestDetails);
-  }
-
   function getStaffInvite(token) {
     return get('auth/staff-invites/' + encodeURIComponent(String(token || '')));
   }
@@ -210,7 +206,6 @@
     request,
     login,
     registerOwner,
-    requestStaffAccount,
     getStaffInvite,
     completeStaffInvite,
     getProfile: function () { return request('auth/me').then(normalizeProfile); },
