@@ -4,7 +4,7 @@
   const shell = document.getElementById('adminShell');
   const page = document.getElementById('adminPage');
   const loginError = document.getElementById('adminLoginError');
-  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, usersError: '', requestsError: '' };
+  const state = { profile: null, users: [], requests: [], contentCounts: {}, current: 'dashboard', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, createOpen: false, usersError: '', requestsError: '' };
   const titles = { dashboard: 'Dashboard', users: 'Users & roles', approvals: 'Staff approvals', data: 'Content & data', settings: 'Settings & logs' };
   const roleLabels = { Admin: 'Admin', Administrator: 'Admin', Owner: 'Client', Veterinarian: 'Doctor', Receptionist: 'Front Desk', Pharmacist: 'Pharmacy' };
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
@@ -78,11 +78,11 @@
   function usersPage() {
     const users = displayedUsers();
     const roles = [...new Set(state.users.map(user => user.role).filter(Boolean))].sort();
-    return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
+    return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.', '<button class="btn primary" data-admin-action="new-staff">＋ Create staff account</button>')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
       <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(roleLabels[role] || role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button></div>
       <div class="admin-selection-bar"><span>${users.length} account(s) shown</span><span>Roles are fixed by account type.</span></div>
       <div class="table-wrap"><table class="data-table admin-users-table"><thead><tr><th><button class="sort-button" data-sort="email">Account ↕</button></th><th><button class="sort-button" data-sort="role">Role ↕</button></th><th>Status</th><th><button class="sort-button" data-sort="created_at">Created ↕</button></th></tr></thead><tbody>${users.length ? users.map(user => `<tr><td><strong>${escapeHtml([user.first_name, user.last_name].filter(Boolean).join(' ') || user.email)}</strong><small class="admin-secondary">${escapeHtml(user.email)}</small></td><td><span class="role-chip">${escapeHtml(accountRole(user))}${user.user_id === state.profile?.user_id ? ' · You' : ''}</span></td><td><span class="account-state ${user.is_active === false ? 'inactive' : ''}">${user.is_active === false ? 'Inactive' : 'Active'}</span></td><td>${escapeHtml(dateText(user.created_at))}</td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty-cell">No accounts match these filters.</td></tr>'}</tbody></table></div></section>
-      `;
+      <section class="card admin-card admin-create-card" id="createUserCard" ${state.createOpen ? '' : 'hidden'}><div class="card-head"><div><h2 class="card-title">Create staff account</h2><p class="card-subtitle">Create an account for a Doctor, Front Desk, or Pharmacy team member.</p></div><button class="icon-button" data-admin-action="close-create" aria-label="Close">×</button></div><form id="createUserForm" class="admin-create-form"><label>Email<input class="input" name="email" type="email" maxlength="100" autocomplete="off" required></label><label>Temporary password<input class="input" name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Staff role<select class="input" name="role" required><option value="Veterinarian">Doctor</option><option value="Receptionist">Front Desk</option><option value="Pharmacist">Pharmacy</option></select></label><div class="admin-form-actions"><button class="btn outline" type="button" data-admin-action="close-create">Cancel</button><button class="btn primary" type="submit">Create staff account</button></div></form></section>`;
   }
   function approvalsPage() {
     const requests = state.requests;
@@ -142,7 +142,7 @@
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); link.download = 'pawcare-users.csv'; link.click(); URL.revokeObjectURL(link.href);
     audit('Exported user list', `${rows.length} account records`);
   }
-  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.query = ''; render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
+  function go(pageName) { if (!titles[pageName]) return; state.current = pageName; state.createOpen = false; state.query = ''; render(); if (pageName === 'users' || pageName === 'dashboard' || pageName === 'data') refreshData(); if (pageName === 'approvals') fetchRequests().then(render); }
 
   loginForm.addEventListener('submit', async event => {
     event.preventDefault(); loginError.hidden = true;
@@ -157,6 +157,8 @@
     if (event.target.closest('#adminLogout')) { window.PawCareApi.logout(); window.location.replace('../index.html'); return; }
     if (event.target.closest('#adminMenuToggle')) { document.getElementById('adminSidebar').classList.toggle('open'); return; }
     const action = event.target.closest('[data-admin-action]')?.dataset.adminAction;
+    if (action === 'new-staff') { state.current = 'users'; state.createOpen = true; state.query = ''; render(); const card = document.getElementById('createUserCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (action === 'close-create') { state.createOpen = false; render(); }
     if (action === 'export') downloadCsv();
     if (action === 'refresh') { await fetchRequests(); render(); }
     if (action === 'refresh-data') { await Promise.allSettled([fetchUsers(), fetchContentCounts()]); render(); }
@@ -176,6 +178,28 @@
   document.addEventListener('input', event => { if (event.target.id === 'userSearch') { state.query = event.target.value; const cursor = state.query.length; render(); const input = document.getElementById('userSearch'); input.focus(); input.setSelectionRange(cursor, cursor); } });
   document.addEventListener('change', event => {
     if (event.target.id === 'roleFilter') { state.role = event.target.value; render(); }
+  });
+  document.addEventListener('submit', async event => {
+    if (event.target.id !== 'createUserForm') return;
+    event.preventDefault();
+    const form = event.target;
+    const data = new FormData(form);
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const email = String(data.get('email')).trim().toLowerCase();
+      const role = String(data.get('role'));
+      await window.PawCareApi.create('users', { email, password: data.get('password'), role });
+      audit('Created staff account', `${email} · ${roleLabels[role] || role}`);
+      form.reset();
+      state.createOpen = false;
+      await refreshData();
+      setNotice('Staff account created successfully.', 'success');
+    } catch (error) {
+      setNotice(error.message || 'Could not create the staff account.', 'error');
+    } finally {
+      button.disabled = false;
+    }
   });
   document.addEventListener('DOMContentLoaded', async () => {
     if (!window.PawCareApi.getToken()) return;
