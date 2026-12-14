@@ -10,7 +10,7 @@
     client: { path: 'Clients/index.html', role: 'owner' },
     doctor: { path: 'Doctor/index.html', role: 'veterinarian' },
     frontdesk: { path: 'Front%20Desk/index.html', role: 'receptionist' },
-    pharmacy: { path: 'Pharmacy/index.html', role: 'pharmacist' },
+    pharmacy: { path: 'Pharmacy/index.html', role: 'veterinarian' },
     admin: { path: 'Admin/index.html', role: 'admin' },
   };
   let staffInviteToken = '';

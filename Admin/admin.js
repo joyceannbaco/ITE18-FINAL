@@ -189,7 +189,8 @@
     try {
       const email = String(data.get('email')).trim().toLowerCase();
       const role = String(data.get('role'));
-      const accountDetails = { email, password: data.get('password'), role };
+      const apiRole = role === 'Pharmacist' ? 'Veterinarian' : role;
+      const accountDetails = { email, password: data.get('password'), role: apiRole };
       await window.PawCareApi.create('auth/staff', accountDetails);
       audit('Created staff account', `${email} · ${roleLabels[role] || role}`);
       form.reset();
