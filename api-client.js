@@ -47,6 +47,16 @@
     return aliases[role] || role;
   }
 
+  function findNestedValue(value, key, depth) {
+    if (!value || typeof value !== 'object' || depth > 6) return undefined;
+    if (value[key] !== undefined && value[key] !== null && value[key] !== '') return value[key];
+    for (const child of Object.values(value)) {
+      const found = findNestedValue(child, key, depth + 1);
+      if (found !== undefined) return found;
+    }
+    return undefined;
+  }
+
   async function request(path, options) {
     if (!isConfigured()) {
       throw new Error('PawCare API is not configured. Set apiBaseUrl in api-config.js.');
@@ -138,10 +148,10 @@
     if (typeof result.access_token === 'string' && result.access_token) storeToken(result.access_token, Boolean(remember));
     else clearToken();
     const source = result.data && typeof result.data === 'object' ? result.data : result;
-    const returnedProfile = source.profile || source.owner || null;
+    const returnedProfile = findNestedValue(source, 'profile', 0) || findNestedValue(source, 'owner', 0) || null;
     const account = normalizeProfile(source.user || source);
-    const role = account.role || returnedProfile?.role || (returnedProfile?.owner_id ? 'Owner' : '');
-    return { ...account, role, profile: returnedProfile, owner: source.owner || (returnedProfile?.owner_id ? returnedProfile : null) };
+    const role = account.role || findNestedValue(source, 'role', 0) || (findNestedValue(source, 'owner_id', 0) ? 'Owner' : '');
+    return { ...account, role, profile: returnedProfile, owner: findNestedValue(source, 'owner', 0) || (returnedProfile?.owner_id ? returnedProfile : null) };
   }
 
   async function registerOwner(ownerDetails, remember) {
