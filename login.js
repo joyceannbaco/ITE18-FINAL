@@ -65,6 +65,9 @@
           window.PawCareApi.logout();
           throw new Error('This email has no linked client profile. Contact the clinic team to link a client account.');
         }
+        try {
+          sessionStorage.setItem('pawcare-client-login-handoff', JSON.stringify({ email: profile.email || loginForm.elements.email.value.trim().toLowerCase(), owner }));
+        } catch (_) {}
       }
       openPortal(selectedPortal);
     } catch (error) {
