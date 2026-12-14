@@ -218,7 +218,7 @@
     getStaffInvite,
     completeStaffInvite,
     getProfile: function () { return request('auth/me').then(normalizeProfile); },
-    getOwnerProfile: function () { return request('owners/me').then(function (owner) { return owner && owner.data ? owner.data : owner; }); },
+    getOwnerProfile: function () { return request('auth/me').then(function (profile) { const current = normalizeProfile(profile); return current.owner || current.owner_profile || current.ownerProfile || (current.owner_id ? current : null); }); },
     normalizeRole,
     checkHealth: function () { return request('health'); },
     get,
