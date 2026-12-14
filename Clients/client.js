@@ -119,7 +119,25 @@
   document.addEventListener('click',e=>{const archiveAction=e.target.closest('[data-archive-action]');if(archiveAction){const index=archivedPets.findIndex(p=>p.id===archiveAction.dataset.petId);if(index<0)return;if(archiveAction.dataset.archiveAction==='restore'){const [pet]=archivedPets.splice(index,1);delete pet.archivedAt;pets.push(pet);saveArchivedPets();saveClientPets();render('Archive');return;}if(archiveAction.dataset.archiveAction==='delete'&&confirm('Permanently delete this pet and its profile information? This cannot be undone.')){archivedPets.splice(index,1);saveArchivedPets();render('Archive');}return;}const archivePet=e.target.closest('[data-pet-action="archive"]');if(archivePet){const index=pets.findIndex(p=>p.id===selectedPetId);if(index<0)return;const [pet]=pets.splice(index,1);pet.archivedAt=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});archivedPets.unshift(pet);saveClientPets();saveArchivedPets();selectedPetId='';render('Archive');}});
   document.addEventListener('input',e=>{if(e.target.matches('.client-pet-profile [name=weight], .client-pet-profile [name=weightUnit]')){const pet=pets.find(item=>item.id===selectedPetId);if(!pet)return;const fields=e.target.closest('div'),weight=fields.querySelector('[name=weight]'),unit=fields.querySelector('[name=weightUnit]');pet.weight=weight.value?Number(weight.value):'';pet.weightUnit=unit.value;saveClientPets();}});document.addEventListener('change',e=>{if(e.target.matches('#clientPetForm [name="species"], #editPetForm [name="species"]')){const breedField=e.target.form.elements.breed,listId=e.target.form.id==='clientPetForm'?'clientPetBreedOptions':'editPetBreedOptions',list=document.getElementById(listId);if(list)list.innerHTML=breedOptions(e.target.value);breedField.value='';}if(e.target.matches('[data-pet-photo]')&&e.target.files[0]){const file=e.target.files[0],pet=pets.find(item=>item.id===e.target.dataset.petPhoto);if(!pet)return;if(!file.type.startsWith('image/'))return alert('Choose an image file.');if(file.size>1024*1024)return alert('Choose an image smaller than 1 MB.');const reader=new FileReader();reader.onload=()=>{pet.photo=reader.result;saveClientPets();render('Pet profile');};reader.readAsDataURL(file);}});
   document.addEventListener('input',e=>{if(e.target.id==='medicineSearch'){const q=e.target.value.toLowerCase();document.getElementById('medicineRows').innerHTML=medicineRows(medicines.filter(m=>(m.name+' '+m.category).toLowerCase().includes(q)));}});
-  if(window.PawCareApi.getToken()){window.PawCareApi.getProfile().then(async profile=>{if(window.PawCareApi.normalizeRole(profile?.role)!=='owner')throw new Error('This account is not a client account.');const owner=await window.PawCareApi.getOwnerProfile();await loadOwnerIntoPortal(profile.email,owner);}).catch(failure=>{window.PawCareApi.logout();localStorage.removeItem(sessionKey);sessionStorage.removeItem(sessionKey);window.location.replace('../index.html?portal=client&reason='+encodeURIComponent(failure.message||'Please sign in again.'));});}else{window.location.replace('../index.html?portal=client');}
+  if(window.PawCareApi.getToken()){
+    window.PawCareApi.getProfile().then(async profile=>{
+      if(window.PawCareApi.normalizeRole(profile?.role)!=='owner')throw new Error('This account is not a client account. Choose the matching portal.');
+      const owner=await window.PawCareApi.getOwnerProfile();
+      if(!owner||!owner.owner_id)throw new Error('Your sign-in worked, but this account has no linked client profile. Contact the clinic team to link one.');
+      await loadOwnerIntoPortal(profile.email,owner);
+    }).catch(failure=>{
+      if(failure.status===401||failure.message==='This account is not a client account. Choose the matching portal.')window.PawCareApi.logout();
+      localStorage.removeItem(sessionKey);
+      sessionStorage.removeItem(sessionKey);
+      shell.hidden=true;
+      registerForm.hidden=true;
+      login.hidden=false;
+      error.textContent=failure.message||'Unable to load your client account. Please sign in again.';
+      error.hidden=false;
+    });
+  }else{
+    window.location.replace('../index.html?portal=client');
+  }
   function readPortalList(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
   function readPortalObject(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
   function savePortalList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}}
