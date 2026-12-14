@@ -189,7 +189,9 @@
     try {
       const email = String(data.get('email')).trim().toLowerCase();
       const role = String(data.get('role'));
-      await window.PawCareApi.create('users', { email, password: data.get('password'), role });
+      const accountDetails = { email, password: data.get('password'), role };
+      if (role === 'Pharmacist') await window.PawCareApi.create('register', accountDetails);
+      else await window.PawCareApi.create('users', accountDetails);
       audit('Created staff account', `${email} · ${roleLabels[role] || role}`);
       form.reset();
       state.createOpen = false;
