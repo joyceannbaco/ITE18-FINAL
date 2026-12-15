@@ -13,7 +13,7 @@
     <form class="auth-card admin-login" id="adminLoginForm">
       <a class="back-button" href="../index.html">← Back</a>
       <p class="auth-kicker">PAWCARE ADMIN</p><h2>Admin sign in</h2>
-      <p class="auth-description">Sign in to manage accounts, requests, and clinic workspace settings.</p>
+      <p class="auth-description">Sign in to manage accounts and clinic workspace settings.</p>
       <div class="field"><label for="adminEmail">Admin email</label><input class="control" id="adminEmail" name="email" type="email" autocomplete="username" required></div>
       <div class="field"><label for="adminPassword">Password</label><input class="control" id="adminPassword" name="password" type="password" autocomplete="current-password" required></div>
       <p class="message error" id="adminLoginError" role="alert" hidden></p><button class="primary-button" type="submit">Log in as Admin</button>
@@ -28,7 +28,6 @@
         <button class="nav-item active" data-admin-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
         <div class="admin-nav-caption">MANAGEMENT</div>
         <button class="nav-item" data-admin-page="users"><span class="nav-icon">♙</span>Users &amp; roles</button>
-        <button class="nav-item" data-admin-page="approvals"><span class="nav-icon">✓</span>Staff approvals <span class="admin-nav-count" id="pendingCount" hidden>0</span></button>
         <button class="nav-item" data-admin-page="data"><span class="nav-icon">▤</span>Content &amp; data</button>
         <div class="admin-nav-caption">SYSTEM</div>
         <button class="nav-item" data-admin-page="settings"><span class="nav-icon">⚙</span>Settings &amp; logs</button>
@@ -43,6 +42,6 @@
 
   <script src="../api-config.js?v=accounts-20261213"></script>
   <script src="../api-client.js?v=staff-requests-route-20261214a"></script>
-  <script src="admin.js?v=pharmacy-vet-role-20261214a"></script>
+  <script src="admin.js?v=admin-accounts-20261215"></script>
 </body>
 </html>
