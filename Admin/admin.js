@@ -183,7 +183,7 @@
       const email = String(data.get('email')).trim().toLowerCase();
       const role = String(data.get('role'));
       const apiRole = role === 'Pharmacist' ? 'Veterinarian' : role;
-      const accountDetails = { first_name: String(data.get('first_name')).trim(), last_name: String(data.get('last_name')).trim(), email, password: data.get('password'), role: apiRole };
+      const accountDetails = { email, password: data.get('password'), role: apiRole };
       const phone = String(data.get('phone_number') || '').trim();
       if (phone) accountDetails.phone_number = phone;
       if (role === 'Veterinarian') accountDetails.specialty_id = String(data.get('specialty_id') || '');
