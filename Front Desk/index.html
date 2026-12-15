@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="booking-owner.css" />
+  <link rel="stylesheet" href="profile.css?v=staff-profile-20261215" />
   <link rel="stylesheet" href="../appearance.css?v=contrast-20261215" />
   <link rel="stylesheet" href="auth.css" />
 </head>
@@ -30,11 +31,12 @@
         <button class="nav-item" data-page="appointments"><span class="nav-icon">▦</span>Appointments</button>
         <button class="nav-item" data-page="medicines"><span class="nav-icon">◈</span>Medicines</button>
         <button class="nav-item" data-page="payments"><span class="nav-icon">▣</span>Payments</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">♙</span>My profile</button>
       </nav>
-      <div class="sidebar-bottom"><div class="user-avatar">EW</div><div class="sidebar-user"><strong>Emily Watson</strong><small>Front desk</small></div><button class="btn small signout" id="signOutBtn" aria-label="Sign out">↗ <span>Sign out</span></button></div>
+      <div class="sidebar-bottom"><button class="frontdesk-account-link" type="button" data-page="profile" aria-label="Open my profile"><span class="user-avatar" id="frontDeskSidebarAvatar">FD</span><span class="sidebar-user"><strong id="frontDeskSidebarName">Front Desk</strong><small id="frontDeskSidebarRole">Front desk</small></span></button><button class="btn small signout" id="signOutBtn" aria-label="Sign out">↗ <span>Sign out</span></button></div>
     </aside>
     <main class="main-area">
-      <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumbs"><span id="crumb">Dashboard</span></div><div class="top-actions"><button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button><div class="user-avatar small">EW</div></div></header>
+      <header class="topbar"><button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumbs"><span id="crumb">Dashboard</span></div><div class="top-actions"><button class="icon-button" aria-label="Notifications">♧<i class="notification-dot"></i></button><button class="user-avatar small frontdesk-top-avatar" id="frontDeskTopAvatar" type="button" data-page="profile" aria-label="Open my profile">FD</button></div></header>
       <div class="page-wrap" id="page"></div>
     </main>
   </div>

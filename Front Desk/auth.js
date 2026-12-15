@@ -50,7 +50,17 @@
     }).join(' ') || 'Clinic user';
   }
 
+  function profileName(profile, email) {
+    const detail = profile && (profile.profile || profile.owner || profile);
+    const first = detail && (detail.first_name || detail.firstName);
+    const last = detail && (detail.last_name || detail.lastName);
+    return [first, last].filter(Boolean).join(' ').trim() || (detail && detail.name) || displayName(email);
+  }
+
   function setSignedIn(user) {
+    try { user = { ...user, ...JSON.parse(localStorage.getItem('pawcare-frontdesk-profile-' + String(user.email || '').toLowerCase()) || '{}') }; } catch (_) {}
+    const accountStorage = localStorage.getItem(authKey) !== null ? localStorage : sessionStorage;
+    accountStorage.setItem(authKey, JSON.stringify(user));
     loginScreen.hidden = true;
     appShell.hidden = false;
     document.body.classList.remove('auth-page');
@@ -58,6 +68,7 @@
     document.querySelectorAll('.sidebar-user strong').forEach(function (node) { node.textContent = name; });
     const initials = name.split(/\s+/).map(function (part) { return part.charAt(0); }).join('').slice(0, 2).toUpperCase();
     document.querySelectorAll('.sidebar-bottom .user-avatar, .top-actions .user-avatar').forEach(function (node) { node.textContent = initials; });
+    window.dispatchEvent(new CustomEvent('pawcare-frontdesk-authenticated', { detail: user }));
   }
 
   function setSignedOut() {
@@ -85,7 +96,8 @@
         window.PawCareApi.logout();
         throw new Error('This account is not registered as Front Desk/Receptionist.');
       }
-      const user = { email: profile.email || email, name: displayName(profile.email || email) };
+      const detail = profile.profile || profile;
+      const user = { email: profile.email || email, name: profileName(profile, profile.email || email), firstName: detail.first_name || detail.firstName || '', lastName: detail.last_name || detail.lastName || '', phone: detail.phone_number || detail.phone || '', role: profile.role || 'Receptionist' };
       const storage = form.elements.remember.checked ? localStorage : sessionStorage;
       storage.setItem(authKey, JSON.stringify(user));
       error.hidden = true;
@@ -134,6 +146,15 @@
       } catch (failure) {
         return { ok: false, message: failure.message || 'Unable to update your password.' };
       }
+    },
+    getUser: readUser,
+    saveUser: function (user) {
+      const current = readUser();
+      if (!current) return;
+      const storage = localStorage.getItem(authKey) !== null ? localStorage : sessionStorage;
+      const updated = { ...current, ...user };
+      storage.setItem(authKey, JSON.stringify(updated));
+      try { localStorage.setItem('pawcare-frontdesk-profile-' + String(current.email || '').toLowerCase(), JSON.stringify(user)); } catch (_) {}
     }
   };
 
@@ -146,7 +167,8 @@
   if (window.PawCareApi.getToken() && !forceLogin) {
     window.PawCareApi.getProfile().then(function (profile) {
       if (window.PawCareApi.normalizeRole(profile && profile.role) !== 'receptionist') throw new Error('Wrong employee role');
-      const user = { email: profile.email, name: displayName(profile.email) };
+      const detail = profile.profile || profile;
+      const user = { email: profile.email, name: profileName(profile, profile.email), firstName: detail.first_name || detail.firstName || '', lastName: detail.last_name || detail.lastName || '', phone: detail.phone_number || detail.phone || '', role: profile.role || 'Receptionist' };
       const storage = localStorage.getItem(authKey) !== null ? localStorage : sessionStorage;
       storage.setItem(authKey, JSON.stringify(user));
       setSignedIn(user);

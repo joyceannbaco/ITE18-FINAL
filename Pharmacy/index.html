@@ -5,7 +5,7 @@
   <title>PawCare · Pharmacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pharmacy.css"><link rel="stylesheet" href="../appearance.css?v=contrast-20261215">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pharmacy.css"><link rel="stylesheet" href="../Front%20Desk/profile.css?v=staff-profile-20261215"><link rel="stylesheet" href="../appearance.css?v=contrast-20261215">
 </head>
 <body class="pharmacy-app" data-portal="pharmacy">
   <script src="../portal-gate.js?v=shared-login-20261213"></script>
@@ -30,12 +30,13 @@
         <button class="nav-item" data-page="inventory"><span class="nav-icon">◈</span>Medicine inventory</button>
         <button class="nav-item" data-page="add"><span class="nav-icon">＋</span>Add medicine</button>
         <button class="nav-item" data-page="expiry"><span class="nav-icon">◷</span>Expiry tracking</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">♙</span>My profile</button>
         <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
       </nav>
-      <div class="pharmacy-sidebar-bottom"><div class="user-avatar">PH</div><div class="pharmacy-sidebar-user"><strong>Pharmacy</strong><small>Inventory workspace</small></div><button class="btn small pharmacy-logout" id="pharmacyLogout" type="button">↗ <span>Log out</span></button></div>
+      <div class="pharmacy-sidebar-bottom"><button class="pharmacy-profile-link" type="button" data-page="profile" aria-label="Open my profile"><span class="user-avatar" id="pharmacySidebarAvatar">PH</span><span class="pharmacy-sidebar-user"><strong id="pharmacySidebarName">Pharmacy</strong><small id="pharmacySidebarRole">Pharmacy workspace</small></span></button><button class="btn small pharmacy-logout" id="pharmacyLogout" type="button">↗ <span>Log out</span></button></div>
     </aside>
     <main class="pharmacy-main">
-      <header class="topbar"><button class="icon-button pharmacy-menu-toggle" id="pharmacyMenuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumbs" id="pharmacyCrumb">Dashboard</div><div class="top-actions"><span class="pharmacy-today" id="pharmacyToday"></span><div class="user-avatar small">PH</div></div></header>
+      <header class="topbar"><button class="icon-button pharmacy-menu-toggle" id="pharmacyMenuToggle" aria-label="Toggle navigation">☰</button><div class="breadcrumbs" id="pharmacyCrumb">Dashboard</div><div class="top-actions"><span class="pharmacy-today" id="pharmacyToday"></span><button class="user-avatar small pharmacy-top-avatar" type="button" data-page="profile" aria-label="Open my profile" id="pharmacyTopAvatar">PH</button></div></header>
       <div class="page-wrap" id="pharmacyPage"></div>
     </main>
   </div>
