@@ -3,19 +3,21 @@
   const loginForm=document.getElementById('pharmacyLoginForm');
   const loginError=document.getElementById('pharmacyLoginError');
   const shell=document.getElementById('pharmacyShell');
+  const loading=document.getElementById('pharmacyLoading');
   let pharmacyUser=null;
-  function showLogin(){loginScreen.hidden=false;shell.hidden=true;}
+  function showLoading(){loading.hidden=false;loginScreen.hidden=true;shell.hidden=true;}
+  function showLogin(){loading.hidden=true;loginScreen.hidden=false;shell.hidden=true;}
   function pharmacyAccount(){return pharmacyUser?.profile||pharmacyUser?.user?.profile||pharmacyUser?.user||pharmacyUser||{};}
   function pharmacyName(){const account=pharmacyAccount(),parts=[account.first_name||account.firstName,account.last_name||account.lastName].filter(Boolean);if(parts.length)return parts.join(' ');if(account.name)return account.name;return String(pharmacyUser?.email||'Pharmacy user').split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());}
   function pharmacyPhotoKey(){return 'pawcare-pharmacy-photo-'+String(pharmacyUser?.email||'user').toLowerCase();}
   function pharmacyPhoto(){try{return localStorage.getItem(pharmacyPhotoKey())||''}catch(_){return ''}}
   function pharmacyProfileData(){const account=pharmacyAccount();let saved={};try{saved=JSON.parse(localStorage.getItem('pawcare-pharmacy-profile-'+String(pharmacyUser?.email||'user').toLowerCase())||'{}')}catch(_){}return {name:saved.name||pharmacyName(),phone:saved.phone||account.phone_number||account.phone||'',email:pharmacyUser?.email||account.email||'',role:'Pharmacist'};}
   function syncPharmacyAccount(){const data=pharmacyProfileData(),photo=pharmacyPhoto(),initials=data.name.split(/\s+/).map(part=>part[0]).slice(0,2).join('').toUpperCase();document.getElementById('pharmacySidebarName').textContent=data.name;document.getElementById('pharmacySidebarRole').textContent=data.role;document.getElementById('pharmacySidebarAvatar').innerHTML=photo?`<img src="${esc(photo)}" alt="${esc(data.name)} profile photo">`:initials;document.getElementById('pharmacyTopAvatar').innerHTML=photo?`<img src="${esc(photo)}" alt="${esc(data.name)} profile photo">`:initials;}
-  function enterPharmacy(){loginScreen.hidden=true;shell.hidden=false;syncPharmacyAccount();render();}
+  function enterPharmacy(){loading.hidden=true;loginScreen.hidden=true;shell.hidden=false;syncPharmacyAccount();render();}
   function setLoginError(message){loginError.textContent=message;loginError.hidden=false;}
   function allowPharmacyUser(profile){const role=window.PawCareApi.normalizeRole(profile?.role||profile?.user?.role);if(role!=='pharmacist'&&role!=='veterinarian'){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy&reason='+encodeURIComponent('This account is not registered for Pharmacy access.'));return false;}pharmacyUser=profile;return true;}
   loginForm.addEventListener('submit',async function(event){event.preventDefault();loginError.hidden=true;const submit=loginForm.querySelector('button[type="submit"]');submit.disabled=true;try{const profile=await window.PawCareApi.login(loginForm.elements.email.value,loginForm.elements.password.value,false);if(allowPharmacyUser(profile))enterPharmacy();}catch(error){setLoginError(error.message||'Unable to sign in. Check your account and the API connection.');}finally{submit.disabled=false;}});
-  if(window.PawCareApi.getToken()){window.PawCareApi.getProfile().then(function(profile){if(allowPharmacyUser(profile))enterPharmacy();}).catch(function(error){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy&reason='+encodeURIComponent(error.message||'Please sign in again.'));});}else window.location.replace('../index.html?portal=pharmacy');
+  if(window.PawCareApi.getToken()){showLoading();window.PawCareApi.getProfile().then(function(profile){if(allowPharmacyUser(profile))enterPharmacy();}).catch(function(error){window.PawCareApi.logout();window.location.replace('../index.html?portal=pharmacy&reason='+encodeURIComponent(error.message||'Please sign in again.'));});}else window.location.replace('../index.html?portal=pharmacy');
   const STORAGE_KEY='pawcare-medicine-inventory';
   const seed=[
     {id:'MED-1001',name:'Amoxicillin 500 mg',category:'Antibiotic',stock:120,unit:'capsules',expiry:'2026-12-20',dateAdded:'2026-10-14',supplier:'PawCare Supply'},

@@ -28,3 +28,4 @@ body.dark-mode .pharmacy-sidebar,body.dark-mode .pharmacy-form-card,body.dark-mo
 .pharmacy-remember{display:flex;align-items:center;gap:8px;font-size:12px}
 .pharmacy-login-error{margin:0;padding:10px 12px;border-radius:8px;background:#fff1f0;color:#a12b2b;font-size:12px}
 .pharmacy-login-screen[hidden],.pharmacy-shell[hidden]{display:none!important}
+.pharmacy-loading{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:12px;background:var(--page);color:var(--ink);text-align:center;padding:24px}.pharmacy-loading[hidden]{display:none!important}.pharmacy-loading-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#ccfbf1;color:#0f766e;font-size:29px}.pharmacy-loading strong{font:800 20px Manrope,sans-serif}.pharmacy-loading span:last-child{color:var(--muted);font-size:13px}

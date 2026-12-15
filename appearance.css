@@ -44,6 +44,20 @@ body.dark-mode :is(button,.btn,.nav-item,.quick-action,.table-wrap){border-color
 body.dark-mode :is(.btn.primary,.primary-button,.login-submit){background-color:#0f766e!important;color:#fff!important;border-color:#0f766e!important}
 body.dark-mode :is(.nav-item:hover,.quick-action:hover,.owner-tools-dropdown .profile-view-option:hover){background-color:#223146!important}
 
+/* Calendar availability remains explicit in dark mode. */
+body.dark-mode :is(.day-cell,.booking-day).closed{background-color:#54252f!important;color:#fecaca!important;border-color:#a33b4c!important}
+body.dark-mode :is(.day-cell,.booking-day).open-day,
+body.dark-mode .booking-day.available{background-color:#123b30!important;color:#bbf7d0!important;border-color:#28644d!important}
+body.dark-mode :is(.day-cell,.booking-day).full{background-color:#49351e!important;color:#fed7aa!important;border-color:#805428!important}
+body.dark-mode :is(.day-cell,.booking-day).open-day.selected{background-color:#0f766e!important;color:#fff!important;border-color:#5eead4!important}
+body.dark-mode :is(.day-cell,.booking-day).selected{outline-color:#5eead4!important}
+body.dark-mode :is(.day-cell,.booking-day) .day-dot{background-color:#34d399!important}
+body.dark-mode :is(.day-cell,.booking-day).closed .day-dot{background-color:#fb7185!important}
+body.dark-mode :is(.day-cell,.booking-day).full .day-dot{background-color:#fbbf24!important}
+body.dark-mode .booking-legend .legend-dot.open{background-color:#34d399!important}
+body.dark-mode .booking-legend .legend-dot.closed{background-color:#fb7185!important}
+body.dark-mode .booking-legend .legend-dot.full{background-color:#fbbf24!important}
+
 /* Keep inventory rows, headings, stock controls, and quantities readable. */
 body.dark-mode :is(table,thead,tbody,tr,th,td){background-color:transparent!important;color:var(--ink)!important;border-color:#344256!important}
 body.dark-mode .pharmacy-table-card{background-color:#172335!important;color:#e5edf6!important}
