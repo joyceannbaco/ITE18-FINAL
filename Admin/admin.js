@@ -9,6 +9,7 @@
   const state = { profile: null, users: [], contentCounts: {}, current: 'dashboard', createOrigin: 'users', selectedUserId: '', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, usersError: '', specialties: [], specialtiesError: '' };
   const titles = { dashboard: 'Dashboard', users: 'Users & roles', create: 'Create staff account', userDetail: 'Account details', data: 'Content & data', settings: 'Settings & logs' };
   const roleLabels = { Admin: 'Admin', Administrator: 'Admin', Owner: 'Client', Veterinarian: 'Doctor', Receptionist: 'Front Desk', Pharmacist: 'Pharmacist' };
+  const designationKey = 'pawcare-admin-staff-designations';
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
   const dateText = value => { const date = value ? new Date(value) : null; return date && !Number.isNaN(date.valueOf()) ? date.toLocaleDateString() : '—'; };
   const normalize = value => Array.isArray(value) ? value : Array.isArray(value?.data) ? value.data : Array.isArray(value?.users) ? value.users : Array.isArray(value?.requests) ? value.requests : [];
@@ -47,11 +48,13 @@
       catch (_) { state.contentCounts[label] = null; }
     }));
   }
-  function accountRole(user) { return roleLabels[user.role] || roleLabels[String(user.role || '').toLowerCase()] || user.role || 'Unknown'; }
+  function getDesignation(email) { try { return JSON.parse(localStorage.getItem(designationKey) || '{}')[String(email || '').toLowerCase()] || ''; } catch (_) { return ''; } }
+  function saveDesignation(email, designation) { try { const saved = JSON.parse(localStorage.getItem(designationKey) || '{}'); saved[String(email || '').toLowerCase()] = designation; localStorage.setItem(designationKey, JSON.stringify(saved)); } catch (_) {} }
+  function accountRole(user) { if (window.PawCareApi.normalizeRole(user.role) === 'veterinarian') return getDesignation(user.email) || 'Doctor'; return roleLabels[user.role] || roleLabels[String(user.role || '').toLowerCase()] || user.role || 'Unknown'; }
   function displayedUsers() {
     return state.users.filter(user => {
       const role = String(user.role || '').toLowerCase();
-      const matchesRole = state.role === 'all' || role === state.role.toLowerCase();
+      const matchesRole = state.role === 'all' || accountRole(user).toLowerCase() === state.role.toLowerCase();
       const search = state.query.trim().toLowerCase();
       const matchesQuery = !search || [user.email, user.first_name, user.last_name, user.role, user.user_id].some(value => String(value || '').toLowerCase().includes(search));
       return matchesRole && matchesQuery;
@@ -66,7 +69,7 @@
   }
   function dashboardPage() {
     const users = state.users;
-    const roleCounts = ['Owner', 'Veterinarian', 'Receptionist', 'Pharmacist', 'Admin'].map(role => ({ role, count: users.filter(user => String(user.role).toLowerCase() === role.toLowerCase()).length }));
+    const roleCounts = ['Owner', 'Veterinarian', 'Receptionist', 'Pharmacist', 'Admin'].map(role => ({ role, count: users.filter(user => accountRole(user) === (roleLabels[role] || role)).length }));
     const max = Math.max(1, ...roleCounts.map(item => item.count));
     const recent = [...users].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 5);
     const cards = [
@@ -83,9 +86,9 @@
   }
   function usersPage() {
     const users = displayedUsers();
-    const roles = [...new Set(state.users.map(user => user.role).filter(Boolean))].sort();
+    const roles = [...new Set(state.users.map(accountRole).filter(Boolean))].sort();
     return `${pageHeading('Users & roles', 'Search, filter, and review account access across the clinic.', '<button class="btn primary" data-admin-action="new-staff">＋ Create staff account</button>')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
-      <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(roleLabels[role] || role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button></div>
+      <section class="card admin-card"><div class="admin-toolbar"><label class="admin-search">⌕ <input id="userSearch" type="search" value="${escapeHtml(state.query)}" placeholder="Search by name, email, role, or ID"></label><select id="roleFilter" class="input admin-role-filter"><option value="all">All roles</option>${roles.map(role => `<option value="${escapeHtml(role)}" ${role === state.role ? 'selected' : ''}>${escapeHtml(role)}</option>`).join('')}</select><button class="btn outline" data-admin-action="export">Export CSV</button></div>
       <div class="admin-selection-bar"><span>${users.length} account(s) shown</span><span>Roles are fixed by account type.</span></div>
       <div class="table-wrap"><table class="data-table admin-users-table"><thead><tr><th><button class="sort-button" data-sort="email">Account ↕</button></th><th><button class="sort-button" data-sort="role">Role ↕</button></th><th>Status</th><th><button class="sort-button" data-sort="created_at">Created ↕</button></th></tr></thead><tbody>${users.length ? users.map(user => `<tr class="admin-user-row" data-user-id="${escapeHtml(user.user_id || user.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(user.email)}"><td><strong>${escapeHtml([user.first_name, user.last_name].filter(Boolean).join(' ') || user.email)}</strong><small class="admin-secondary">${escapeHtml(user.email)}</small></td><td><span class="role-chip">${escapeHtml(accountRole(user))}${user.user_id === state.profile?.user_id ? ' · You' : ''}</span></td><td><span class="account-state ${user.is_active === false ? 'inactive' : ''}">${user.is_active === false ? 'Inactive' : 'Active'}</span></td><td>${escapeHtml(dateText(user.created_at))}</td></tr>`).join('') : '<tr><td colspan="4" class="admin-empty-cell">No accounts match these filters.</td></tr>'}</tbody></table></div></section>`;
   }
@@ -98,10 +101,11 @@
     const user = state.users.find(item => String(item.user_id || item.id) === String(state.selectedUserId));
     if (!user) return `${pageHeading('Account details', 'This account is no longer in the directory.', '<button class="btn outline" data-admin-page="users">← Back to Users & roles</button>')}`;
     const name = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Name not provided';
-    return `${pageHeading('Account details', 'Profile and account information.', '<button class="btn outline" data-admin-page="users">← Back to Users & roles</button>')}<section class="card admin-card admin-user-detail-hero"><span class="admin-profile-avatar large">${escapeHtml(name.split(/\s+/).map(part => part[0]).slice(0,2).join('').toUpperCase())}</span><div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(accountRole(user))} · ${escapeHtml(user.email || '')}</p></div></section><section class="card admin-card admin-user-detail-grid"><h2 class="card-title">Account information</h2><div class="admin-user-fields">${[['First name',user.first_name],['Last name',user.last_name],['Email',user.email],['Phone number',user.phone_number],['Role',accountRole(user)],['Status',user.is_active === false ? 'Inactive' : 'Active'],['Created',dateText(user.created_at)],['Account ID',user.user_id || user.id]].map(([label,value])=>`<div><small>${escapeHtml(label)}</small><strong>${escapeHtml(value || 'Not provided')}</strong></div>`).join('')}</div></section>`;
+    const roleField = window.PawCareApi.normalizeRole(user.role) === 'veterinarian' ? `<div class="admin-designation-field"><label for="staffDesignation">Staff type</label><select id="staffDesignation" class="input" data-designation-email="${escapeHtml(user.email)}"><option value="Doctor" ${accountRole(user) === 'Doctor' ? 'selected' : ''}>Doctor</option><option value="Pharmacist" ${accountRole(user) === 'Pharmacist' ? 'selected' : ''}>Pharmacist</option></select><small>The backend uses the Doctor role value for both staff types.</small></div>` : '';
+    return `${pageHeading('Account details', 'Profile and account information.', '<button class="btn outline" data-admin-page="users">← Back to Users & roles</button>')}<section class="card admin-card admin-user-detail-hero"><span class="admin-profile-avatar large">${escapeHtml(name.split(/\s+/).map(part => part[0]).slice(0,2).join('').toUpperCase())}</span><div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(accountRole(user))} · ${escapeHtml(user.email || '')}</p></div></section><section class="card admin-card admin-user-detail-grid"><h2 class="card-title">Account information</h2>${roleField}<div class="admin-user-fields">${[['First name',user.first_name],['Last name',user.last_name],['Email',user.email],['Phone number',user.phone_number],['Role',accountRole(user)],['Status',user.is_active === false ? 'Inactive' : 'Active'],['Created',dateText(user.created_at)],['Account ID',user.user_id || user.id]].map(([label,value])=>`<div><small>${escapeHtml(label)}</small><strong>${escapeHtml(value || 'Not provided')}</strong></div>`).join('')}</div></section>`;
   }
   function dataPage() {
-    const counts = ['Owner', 'Veterinarian', 'Receptionist', 'Pharmacist', 'Admin'].map(role => ({ role, count: state.users.filter(user => String(user.role).toLowerCase() === role.toLowerCase()).length }));
+    const counts = ['Owner', 'Veterinarian', 'Receptionist', 'Pharmacist', 'Admin'].map(role => ({ role, count: state.users.filter(user => accountRole(user) === (roleLabels[role] || role)).length }));
     const inventory = Object.entries(state.contentCounts);
     return `${pageHeading('Content & data', 'Review clinic records and account totals returned by the API.')}${state.usersError ? `<p class="admin-notice error">${escapeHtml(state.usersError)}</p>` : ''}
       <div class="grid stats-grid admin-stats">${counts.map(item => `<article class="stat-card"><div class="stat-label">${escapeHtml(roleLabels[item.role])}</div><div class="stat-value">${item.count}</div><small>Accounts</small></article>`).join('')}</div>
@@ -145,7 +149,7 @@
   function downloadCsv() {
     const rows = displayedUsers();
     const quote = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
-    const csv = [['ID', 'Email', 'First name', 'Last name', 'Role', 'Status', 'Created'], ...rows.map(user => [user.user_id, user.email, user.first_name, user.last_name, user.role, user.is_active === false ? 'Inactive' : 'Active', user.created_at])].map(row => row.map(quote).join(',')).join('\r\n');
+    const csv = [['ID', 'Email', 'First name', 'Last name', 'Role', 'Status', 'Created'], ...rows.map(user => [user.user_id, user.email, user.first_name, user.last_name, accountRole(user), user.is_active === false ? 'Inactive' : 'Active', user.created_at])].map(row => row.map(quote).join(',')).join('\r\n');
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); link.download = 'pawcare-users.csv'; link.click(); URL.revokeObjectURL(link.href);
     audit('Exported user list', `${rows.length} account records`);
   }
@@ -177,6 +181,7 @@
   document.addEventListener('change', event => {
     if (event.target.id === 'roleFilter') { state.role = event.target.value; render(); }
     if (event.target.id === 'staffRole') { const doctor = event.target.value === 'Veterinarian'; const fields = document.querySelector('.doctor-only-fields'); if (fields) fields.hidden = !doctor; const specialty = document.getElementById('staffSpecialty'); if (specialty) specialty.required = doctor; }
+    if (event.target.id === 'staffDesignation') { saveDesignation(event.target.dataset.designationEmail, event.target.value); render(); }
   });
   document.addEventListener('keydown', event => { const row = event.target.closest('[data-user-id]'); if (row && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); state.selectedUserId = row.dataset.userId; state.current = 'userDetail'; render(); } });
   document.addEventListener('submit', async event => {
@@ -195,6 +200,7 @@
       if (phone) accountDetails.phone_number = phone;
       if (role === 'Veterinarian') accountDetails.specialty_id = String(data.get('specialty_id') || '');
       await window.PawCareApi.create('users', accountDetails);
+      if (role === 'Pharmacist' || role === 'Veterinarian') saveDesignation(email, role === 'Pharmacist' ? 'Pharmacist' : 'Doctor');
       audit('Created staff account', `${email} · ${roleLabels[role] || role}`);
       form.reset();
       state.current = state.createOrigin;
