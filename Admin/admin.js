@@ -4,6 +4,8 @@
   const shell = document.getElementById('adminShell');
   const page = document.getElementById('adminPage');
   const loginError = document.getElementById('adminLoginError');
+  loginWrap.hidden = false;
+  shell.hidden = true;
   const state = { profile: null, users: [], contentCounts: {}, current: 'dashboard', createOrigin: 'users', selectedUserId: '', query: '', role: 'all', sort: 'created_at', direction: -1, health: null, usersError: '', specialties: [], specialtiesError: '' };
   const titles = { dashboard: 'Dashboard', users: 'Users & roles', create: 'Create staff account', userDetail: 'Account details', data: 'Content & data', settings: 'Settings & logs' };
   const roleLabels = { Admin: 'Admin', Administrator: 'Admin', Owner: 'Client', Veterinarian: 'Doctor', Receptionist: 'Front Desk', Pharmacist: 'Pharmacist' };
@@ -23,6 +25,11 @@
     let notice = document.getElementById('adminNotice');
     if (!notice) { notice = document.createElement('p'); notice.id = 'adminNotice'; notice.className = 'admin-notice'; page.prepend(notice); }
     notice.className = 'admin-notice ' + type; notice.textContent = message; notice.hidden = false;
+  }
+  function showAdminLogin(message = '') {
+    shell.hidden = true;
+    loginWrap.hidden = false;
+    if (message) { loginError.textContent = message; loginError.hidden = false; }
   }
   function dataRows(result) { return normalize(result); }
   async function fetchUsers() {
@@ -200,8 +207,15 @@
     }
   });
   document.addEventListener('DOMContentLoaded', async () => {
-    if (!window.PawCareApi.getToken()) return;
-    try { const profile = await window.PawCareApi.getProfile(); if (isAdmin(profile)) await enterAdmin(profile); else window.PawCareApi.logout(); }
-    catch (_) { window.PawCareApi.logout(); }
+    if (!window.PawCareApi) { showAdminLogin('The PawCare sign-in service did not load. Refresh this page or return to the main login page.'); return; }
+    if (!window.PawCareApi.getToken()) { showAdminLogin(); return; }
+    try {
+      const profile = await window.PawCareApi.getProfile();
+      if (isAdmin(profile)) await enterAdmin(profile);
+      else { window.PawCareApi.logout(); showAdminLogin('This account does not have Admin access. Sign in with an administrator account.'); }
+    } catch (error) {
+      window.PawCareApi.logout();
+      showAdminLogin(error.message || 'Your Admin session expired. Please sign in again.');
+    }
   });
 })();
