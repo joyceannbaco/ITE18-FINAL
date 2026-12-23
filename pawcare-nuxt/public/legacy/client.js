@@ -43,7 +43,10 @@
     Reptile:'Leopard Gecko|Crested Gecko|Bearded Dragon|Ball Python|Corn Snake|Milk Snake|Blue-Tongued Skink|Green Anole|Veiled Chameleon|Jackson\'s Chameleon|Red-Eared Slider|Russian Tortoise|Hermann\'s Tortoise|Greek Tortoise|Sulcata Tortoise|Gargoyle Gecko|Day Gecko|Tokay Gecko|Western Hognose Snake|King Snake|Kenyan Sand Boa|Rosy Boa|Children\'s Python|Emerald Tree Boa|Green Tree Python|Central Bearded Dragon|Uromastyx|Ackie Monitor|Savannah Monitor|Argentine Tegu|Fire Skink|Schneider\'s Skink|Pink-Tongued Skink|Chinese Water Dragon|Frilled Lizard|Sailfin Dragon|Crested Anole|Fat-Tailed Gecko|Others'
   };
   const breedOptions=species=>(petBreeds[species]||'').split('|').filter(Boolean).map(breed=>`<option value="${esc(breed)}"></option>`).join('');
-  const heading=(title,sub,action='')=>`<div class="portal-heading"><div><h1>${title}</h1><p>${sub}</p></div>${action}${role.toLowerCase()==='client'&&activeTab!=='Dashboard'?'<button type="button" class="btn client-back-dashboard" data-tab="Dashboard">← Back to dashboard</button>':''}</div>`;
+  const heading=(title,sub,action='')=>{
+    const back=role.toLowerCase()==='client'&&activeTab!=='Dashboard'?'<button type="button" class="btn client-back-dashboard" data-tab="Dashboard">← Back to dashboard</button>':'';
+    return `<div class="portal-heading"><div><h1>${title}</h1><p>${sub}</p></div>${action||back?`<div class="heading-actions" style="justify-content:flex-end;margin-left:auto">${action}${back}</div>`:''}</div>`;
+  };
   const clientAppointmentLimits={'Grooming':15,'Check-up':10,'Vaccination':15,'Dental care':8,'Medical consultation':10,'End-of-life & hospice care':5};
   function clientDateISO(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
   function clientDisplayDate(iso){return new Date(`${iso}T12:00:00`).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
