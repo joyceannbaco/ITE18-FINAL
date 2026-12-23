@@ -148,7 +148,7 @@ body.role-portal{background:#f4f7f8;color:#17212b;min-height:100vh}
 body.dark-mode .client-account-button{color:var(--ink)}body.dark-mode .client-account-button:hover{background:#223146}
 .client-top-email{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64748b;font-size:10px}
 @media(max-width:700px){.client-top-email{display:none}.client-account-button{display:none}}
-.client-add-pet-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0 0 18px;padding:18px}
+.client-add-pet-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0 0 18px;padding:20px}
 .client-add-pet-form .field{min-width:0!important;margin:0 0 13px!important}
 .client-add-pet-form .field input[type=file]{font-size:11px}
 .breed-help{display:block;margin-top:5px;color:#64748b;font-size:10px;line-height:1.4}

@@ -1,0 +1,51 @@
+{
+  "users": [
+    { "user_id": "U-001", "email": "admin@pawcare.test", "password": "Admin123!", "role": "Admin", "first_name": "Ada", "last_name": "Admin", "phone_number": "0917 000 0001", "is_active": true, "created_at": "2026-01-05T08:00:00Z" },
+    { "user_id": "U-002", "email": "doctor@pawcare.test", "password": "Doctor123!", "role": "Veterinarian", "first_name": "Sarah", "last_name": "Wilson", "phone_number": "0917 000 0002", "is_active": true, "created_at": "2026-02-10T08:00:00Z" },
+    { "user_id": "U-003", "email": "frontdesk@pawcare.test", "password": "Desk123!", "role": "Receptionist", "first_name": "Rica", "last_name": "Reyes", "phone_number": "0917 000 0003", "is_active": true, "created_at": "2026-03-02T08:00:00Z" },
+    { "user_id": "U-004", "email": "pharmacy@pawcare.test", "password": "Pharma123!", "role": "Veterinarian", "first_name": "Paolo", "last_name": "Cruz", "phone_number": "0917 000 0004", "is_active": true, "created_at": "2026-03-15T08:00:00Z" },
+    { "user_id": "U-005", "email": "olivia@pawcare.test", "password": "Client123!", "role": "Owner", "first_name": "Olivia", "last_name": "Martin", "phone_number": "(555) 234-8890", "is_active": true, "created_at": "2026-04-20T08:00:00Z" },
+    { "user_id": "U-006", "email": "ethan@pawcare.test", "password": "Client123!", "role": "Owner", "first_name": "Ethan", "last_name": "Brown", "phone_number": "(555) 431-1028", "is_active": false, "created_at": "2026-05-08T08:00:00Z" }
+  ],
+  "owners": [
+    { "owner_id": "OW-1048", "user_id": "U-005", "first_name": "Olivia", "last_name": "Martin", "email": "olivia@pawcare.test", "phone_number": "(555) 234-8890", "address": "142 Willow Lane, Brookfield" },
+    { "owner_id": "OW-1047", "user_id": "U-006", "first_name": "Ethan", "last_name": "Brown", "email": "ethan@pawcare.test", "phone_number": "(555) 431-1028", "address": "908 Cedar Street, Brookfield" }
+  ],
+  "specialties": [
+    { "specialty_id": "SP-1", "name": "General practice" },
+    { "specialty_id": "SP-2", "name": "Surgery" },
+    { "specialty_id": "SP-3", "name": "Dermatology" }
+  ],
+  "veterinarians": [
+    { "veterinarian_id": "VT-1", "user_id": "U-002", "specialty_id": "SP-1" },
+    { "veterinarian_id": "VT-2", "user_id": "U-004", "specialty_id": "SP-1" }
+  ],
+  "species": [ { "species_id": "SPC-1", "name": "Dog" }, { "species_id": "SPC-2", "name": "Cat" } ],
+  "breeds": [ { "breed_id": "BR-1", "species_id": "SPC-1", "name": "Golden Retriever" }, { "breed_id": "BR-2", "species_id": "SPC-2", "name": "Siamese" } ],
+  "pets": [
+    { "pet_id": "PET-1048", "owner_id": "OW-1048", "name": "Milo", "species_id": "SPC-1", "breed_id": "BR-1", "sex": "Male", "birth_date": "2019-03-14" },
+    { "pet_id": "PET-1049", "owner_id": "OW-1048", "name": "Poppy", "species_id": "SPC-2", "breed_id": "BR-2", "sex": "Female", "birth_date": "2021-08-02" },
+    { "pet_id": "PET-1047", "owner_id": "OW-1047", "name": "Luna", "species_id": "SPC-2", "breed_id": "BR-2", "sex": "Female", "birth_date": "2020-11-09" }
+  ],
+  "appointments": [
+    { "appointment_id": "AP-1", "pet_id": "PET-1048", "veterinarian_id": "VT-1", "scheduled_at": "2026-12-28T09:00:00Z", "reason": "Vaccination", "status": "Scheduled" },
+    { "appointment_id": "AP-2", "pet_id": "PET-1049", "veterinarian_id": "VT-1", "scheduled_at": "2026-12-29T10:30:00Z", "reason": "Check-up", "status": "Scheduled" },
+    { "appointment_id": "AP-3", "pet_id": "PET-1047", "veterinarian_id": "VT-2", "scheduled_at": "2026-12-10T14:00:00Z", "reason": "Dental cleaning", "status": "Completed" }
+  ],
+  "medical-records": [
+    { "record_id": "MR-1", "pet_id": "PET-1048", "diagnosis": "Mild arthritis", "recorded_at": "2025-06-20" },
+    { "record_id": "MR-2", "pet_id": "PET-1047", "diagnosis": "Dental tartar", "recorded_at": "2026-12-10" }
+  ],
+  "medicines": [
+    { "medicine_id": "MED-1", "name": "Carprofen 50mg", "stock": 40 },
+    { "medicine_id": "MED-2", "name": "Amoxicillin 50mg", "stock": 25 },
+    { "medicine_id": "MED-3", "name": "Meloxicam 1.5mg/ml", "stock": 12 },
+    { "medicine_id": "MED-4", "name": "Ivermectin", "stock": 60 }
+  ],
+  "prescriptions": [], "prescription-details": [], "payments": [], "statuses": [],
+  "payment-methods": [], "payment-statuses": [], "vacinations": [],
+  "invites": [
+    { "token": "demo-invite-doctor", "email": "newdoctor@pawcare.test", "role": "Veterinarian" },
+    { "token": "demo-invite-desk", "email": "newdesk@pawcare.test", "role": "Receptionist" }
+  ]
+}

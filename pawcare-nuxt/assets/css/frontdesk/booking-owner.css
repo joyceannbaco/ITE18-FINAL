@@ -1,0 +1,130 @@
+/* Calendar availability and larger owner identity treatment */
+.owner-card .owner-right{flex-direction:column;gap:5px;min-width:145px}
+.owner-card .owner-profile-avatar{width:96px;height:96px;font-size:20px}
+.owner-profile-copy{text-align:center}
+.owner-card .owner-name{font-size:22px;line-height:1.15}
+.owner-card .owner-id{font-size:17.5px}
+.owner-card .owner-contact,.owner-card .owner-pets{font-size:13px}
+.owner-card .owner-contact span,.owner-card .owner-pets span{font-size:11px}
+.owner-card .pet-chip{font-size:11px}
+.owner-card .owner-right>b{font-size:18px;line-height:1}
+.owner-detail-hero{flex-direction:column;text-align:center;gap:12px}
+.owner-detail-hero .owner-avatar{width:96px;height:96px;font-size:20px}
+.owner-detail-hero h2{font-size:29.5px}
+.owner-detail-hero + .profile-grid .info-pair strong{font-size:14px}
+.owner-detail-hero + .profile-grid .info-pair small{font-size:10px}
+.booking-date-calendar{border:1px solid var(--line);border-radius:10px;padding:13px;margin:8px 0 16px;background:#fbfdfd}
+.booking-calendar-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.booking-calendar-title strong{font:700 13px Manrope,sans-serif}
+.booking-calendar-title button{border:1px solid var(--line);background:#fff;border-radius:7px;width:28px;height:28px;color:#475569}
+.booking-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.booking-weekday{text-align:center;font-size:9px;color:#94a3b8;font-weight:700;padding:4px 0}
+.booking-day{height:36px;border:1px solid transparent;border-radius:7px;font-size:11px;font-weight:700}
+.booking-day.available{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.booking-day.available:hover{border-color:#16a34a}
+.booking-day.full{background:#ffedd5;color:#9a3412;border-color:#fed7aa;cursor:not-allowed}
+.booking-day.closed{background:#fee2e2;color:#b91c1c;border-color:#fecaca;cursor:not-allowed}
+.booking-day.selected{outline:2px solid var(--teal);outline-offset:1px}
+.booking-day:disabled{opacity:1}
+.booking-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:#64748b;font-size:10px}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.legend-dot.open{background:#22c55e}.legend-dot.closed{background:#ef4444}.legend-dot.full{background:#f97316}
+.booking-day-note{font-size:11px;color:var(--muted);margin:0 0 8px}
+.day-cell.open-day{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
+.day-cell.closed{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.day-cell.full{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.day-cell.open-day .day-dot{background:#22c55e}
+.day-cell.closed .day-dot{background:#ef4444}
+.day-cell.full .day-dot{background:#f97316}
+.day-cell.selected{box-shadow:0 0 0 2px var(--teal);background:#ecfdf5;color:#166534}
+.day-cell.selected.closed{box-shadow:0 0 0 2px #dc2626;background:#fef2f2;color:#b91c1c}
+.day-cell.selected .day-dot{background:var(--teal)}
+.day-cell.selected.closed .day-dot{background:#dc2626}
+.owner-controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:-5px 0 18px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.owner-controls label{display:grid;gap:5px;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.03em;min-width:145px}
+.owner-controls .select{padding:8px 10px;font-size:12px}
+.profile-view-controls{display:flex;align-items:center;gap:6px;margin-left:auto}
+.profile-view-controls>span{color:#64748b;font-size:10px;font-weight:700;margin-right:3px}
+.owners-list.compact-profiles .owner-card .owner-profile-avatar{width:64px;height:64px;font-size:15px}
+.owners-list.compact-profiles .owner-card .owner-name{font-size:18px}
+.owners-list.compact-profiles .owner-card .owner-id{font-size:13.5px}
+.owners-list.compact-profiles .owner-card{padding:13px 17px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.settings-row strong{font-size:14px}
+.settings-row p{font-size:11px;color:var(--muted);margin:5px 0 0}
+body.dark-mode{--ink:#e5edf6;--muted:#a6b4c6;--line:#344256;--surface:#172335;--page:#0b1220;--teal-soft:#134e4a;--mint:#102b28;--gold:#4a3511;--red:#4a2025;--blue:#172d4a}
+body.dark-mode .sidebar,body.dark-mode .topbar,body.dark-mode .card,body.dark-mode .stat-card,body.dark-mode .owner-controls{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.dark-mode .nav-item{color:#cbd5e1}body.dark-mode .nav-item:hover{background:#223146}body.dark-mode .nav-item.active{background:#123b38;color:#5eead4}
+body.dark-mode .input,body.dark-mode .select,body.dark-mode .textarea,body.dark-mode .btn:not(.primary):not(.danger),body.dark-mode .calendar-nav button,body.dark-mode .booking-calendar-title button{background:#101b2b;color:var(--ink);border-color:var(--line)}
+body.dark-mode .quick-action,body.dark-mode .day-cell,body.dark-mode .booking-date-calendar,body.dark-mode .owner-card{background:#142033;color:var(--ink);border-color:var(--line)}
+body.dark-mode .day-cell.open-day,body.dark-mode .booking-day.available{background:#12392e;color:#bbf7d0;border-color:#28644d}
+body.dark-mode .day-cell.closed,body.dark-mode .booking-day.closed{background:#45252c;color:#fecaca;border-color:#78333c}
+body.dark-mode .day-cell.full,body.dark-mode .booking-day.full{background:#49351e;color:#fed7aa;border-color:#805428}
+body.dark-mode .booking-weekday,body.dark-mode .weekday{color:#9aa9bb}body.dark-mode .owner-profile-avatar,body.dark-mode .owner-avatar{background:#16423e;color:#99f6e4}
+@media(max-width:700px){.owner-card .owner-name{font-size:20.5px}.owner-controls label{flex:1;min-width:135px}.profile-view-controls{margin-left:0;width:100%}}
+@media(max-width:700px){.owner-card{grid-template-columns:1fr}.owner-card .owner-right{min-width:0;grid-row:1;justify-self:center;grid-column:1/-1}.owner-card .owner-profile-avatar{width:80px;height:80px}.owner-card .owner-name{font-size:21px}.owner-card .owner-id{font-size:15px}}
+
+/* Owners & Pets: place the owner profile above contact and pet details */
+.owners-list .owner-card{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.owners-list .owner-card>div:first-child{order:2;width:100%}
+.owners-list .owner-card .owner-right{order:1;position:relative;align-items:center;align-self:stretch;min-width:0;padding:0 32px 15px;border-bottom:1px solid var(--line)}
+.owners-list .owner-card .owner-right>b{position:absolute;right:0;top:34px}
+.owners-list .owner-card .owner-contact,.owners-list .owner-card .owner-pets{width:100%}
+
+
+/* Box the owner identity area like the staff profile tiles */
+.owners-list .owner-card .owner-right{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:16px 42px 16px 16px}
+body.dark-mode .owners-list .owner-card .owner-right{background:#142033}
+
+
+/* Owner cards use two tile columns with compact view-style controls */
+.owners-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.owners-list .owner-card{margin:0;min-width:0}
+.owner-controls{align-items:stretch;gap:10px;padding:10px 12px}
+.owner-control-field{display:grid;align-content:center;gap:5px;padding:5px 10px;border-right:1px solid var(--line);min-width:165px}
+.owner-control-field>span,.profile-view-controls>span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.owner-control-field .select{border-radius:7px;background:var(--surface);min-width:140px}
+.profile-view-controls{margin-left:auto;display:grid;gap:5px;align-content:center}
+.profile-view-options{display:flex;gap:5px}
+.profile-view-option{display:flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);padding:7px 9px;font-size:12px}
+.profile-view-option:hover{background:#f1f5f9}
+.profile-view-option.selected{background:#ecfdf5;border-color:#99f6e4;color:var(--teal-dark);font-weight:700}
+.view-option-icon{font-size:16px;line-height:1}
+.owners-list.compact-profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.owners-list,.owners-list.compact-profiles{grid-template-columns:1fr}.owner-controls{align-items:stretch}.profile-view-controls{margin-left:0}}
+@media(max-width:700px){.owners-list,.owners-list.compact-profiles{grid-template-columns:1fr}.owner-control-field{border-right:0;border-bottom:1px solid var(--line);padding:7px 2px}}
+
+/* Group owner sorting and profile view in one expandable dropdown */
+.owner-tools-dropdown{position:relative;width:max-content;max-width:100%;margin:-5px 0 18px;z-index:4}
+.owner-tools-trigger{list-style:none;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:13px;font-weight:700;cursor:pointer}
+.owner-tools-trigger::-webkit-details-marker{display:none}
+.owner-tools-trigger-icon{font-size:17px;color:var(--teal)}
+.owner-tools-chevron{margin-left:12px;color:var(--muted);transition:transform .15s}
+.owner-tools-dropdown[open] .owner-tools-chevron{transform:rotate(180deg)}
+.owner-tools-dropdown .owner-controls{position:absolute;top:calc(100% + 6px);left:0;display:grid;gap:0;width:min(310px,calc(100vw - 36px));margin:0;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 34px rgba(15,23,42,.18)}
+.owner-tools-dropdown .owner-control-field{min-width:0;padding:10px 9px;border:0;border-bottom:1px solid var(--line)}
+.owner-tools-dropdown .owner-control-field .select{width:100%;min-width:0}
+.owner-tools-dropdown .profile-view-controls{margin:0;padding:10px 9px;gap:7px}
+.owner-tools-dropdown .profile-view-options{display:grid;gap:2px}
+.owner-tools-dropdown .profile-view-option{width:100%;text-align:left;justify-content:flex-start;padding:8px 9px}
+body.dark-mode .owner-tools-trigger{background:var(--surface);color:var(--ink);border-color:var(--line)}
+body.dark-mode .owner-tools-dropdown .profile-view-option:hover{background:#223146}
+/* Owner profile density presets: 2, 4, or 6 cards per row */
+.owners-list.owner-view-large{grid-template-columns:repeat(2,minmax(0,1fr))}
+.owners-list.owner-view-medium{grid-template-columns:repeat(4,minmax(0,1fr))}
+.owners-list.owner-view-small{grid-template-columns:repeat(6,minmax(0,1fr))}
+.owners-list.owner-view-medium .owner-profile-avatar{width:72px;height:72px;font-size:17px}
+.owners-list.owner-view-medium .owner-name{font-size:18px}
+.owners-list.owner-view-medium .owner-id{font-size:14px}
+.owners-list.owner-view-medium .owner-card .owner-right{padding:13px 32px 13px 12px}
+.owners-list.owner-view-small .owner-profile-avatar{width:52px;height:52px;font-size:14px}
+.owners-list.owner-view-small .owner-name{font-size:15px;overflow-wrap:anywhere}
+.owners-list.owner-view-small .owner-id{font-size:11px}
+.owners-list.owner-view-small .owner-card .owner-right{padding:10px 22px 10px 8px}
+.owners-list.owner-view-small .owner-card{padding:12px}
+.owners-list.owner-view-small .owner-card .owner-contact,.owners-list.owner-view-small .owner-card .owner-pets{font-size:11px;overflow-wrap:anywhere}
+.owners-list.owner-view-small .owner-card .owner-right>b{right:0}
+@media(max-width:850px){.owners-list.owner-view-large,.owners-list.owner-view-medium,.owners-list.owner-view-small{grid-template-columns:1fr}}
+
+.booking-day.past{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;cursor:not-allowed}
+body.dark-mode .booking-day.past{background:#252a31;color:#7e8792;border-color:#343b45}

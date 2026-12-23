@@ -3,68 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f766e">
-  <title>PawCare · Sign in</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="login.css">
+  <title>PawCare</title>
+  <script>
+    location.replace("./pawcare-site/" + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=./pawcare-site/">
 </head>
 <body>
-  <main class="auth-layout">
-    <section class="auth-welcome">
-      <a class="auth-brand" href="index.html"><span>✦</span> PawCare</a>
-      <div class="welcome-copy"><span class="welcome-paw">🐾</span><h1>Thoughtful care for<br><strong>every companion.</strong></h1><p>Sign in to continue to your PawCare portal.</p></div>
-      <small>Veterinary care, connected.</small>
-    </section>
-    <section class="auth-content">
-      <form class="auth-card" id="loginForm">
-        <p class="auth-kicker">PAWCARE PORTAL</p>
-        <h2>Welcome back</h2>
-        <p class="auth-description">Choose your portal and sign in.</p>
-        <div class="field"><label for="portalChoice">Portal</label><select id="portalChoice" class="control" required><option value="client">Client</option><option value="doctor">Doctor</option><option value="frontdesk">Front Desk</option><option value="pharmacy">Pharmacy</option><option value="admin">Admin</option></select></div>
-        <div class="field"><label for="email">Email address</label><input id="email" class="control" name="email" type="email" autocomplete="username" placeholder="you@example.com" required></div>
-        <div class="field"><label for="password">Password</label><input id="password" class="control" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
-        <label class="remember"><input id="remember" type="checkbox" checked> Remember me</label>
-        <p class="message error" id="loginError" role="alert" hidden></p>
-        <button class="primary-button" id="loginSubmit" type="submit">Log in</button>
-        <button class="text-button" id="showRegister" type="button">Create an account</button>
-      </form>
-
-      <form class="auth-card" id="registerForm" hidden>
-        <button class="back-button" id="backToLogin" type="button">← Back to log in</button>
-        <p class="auth-kicker">CLIENT PORTAL</p>
-        <h2>Create an account</h2>
-        <p class="auth-description">Create your client account to access your pets’ care.</p>
-        <div class="field"><label for="firstName">First name</label><input id="firstName" class="control" name="first_name" maxlength="50" autocomplete="given-name" required></div>
-        <div class="field"><label for="lastName">Last name</label><input id="lastName" class="control" name="last_name" maxlength="50" autocomplete="family-name" required></div>
-        <div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" class="control" name="email" type="email" maxlength="100" autocomplete="email" required></div>
-        <div class="field"><label for="phone">Phone number</label><input id="phone" class="control" name="phone_number" maxlength="20" autocomplete="tel" required></div>
-        <div class="field"><label for="address">Home address (optional)</label><input id="address" class="control" name="address" autocomplete="street-address"></div>
-        <div class="field"><label for="registerPassword">Password (at least 8 characters)</label><input id="registerPassword" class="control" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" class="control" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
-        <p class="message error" id="registerError" role="alert" hidden></p>
-        <button class="primary-button" id="registerSubmit" type="submit">Create account</button>
-      </form>
-
-      <form class="auth-card" id="staffInviteForm" hidden>
-        <p class="auth-kicker">APPROVED STAFF INVITATION</p><h2>Finish creating your account</h2>
-        <p class="auth-description" id="staffInviteDescription">Your account request was approved. Complete your details below.</p>
-        <div class="field"><label for="inviteEmail">Approved email</label><input id="inviteEmail" class="control" readonly></div>
-        <div class="field"><label for="inviteRole">Portal</label><input id="inviteRole" class="control" readonly></div>
-        <div class="field"><label for="inviteFirstName">First name</label><input id="inviteFirstName" class="control" name="first_name" maxlength="50" required></div>
-        <div class="field"><label for="inviteLastName">Last name</label><input id="inviteLastName" class="control" name="last_name" maxlength="50" required></div>
-        <div class="field"><label for="invitePhone">Phone number</label><input id="invitePhone" class="control" name="phone_number" maxlength="20" required></div>
-        <div class="field"><label for="invitePassword">Password (at least 8 characters)</label><input id="invitePassword" class="control" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div class="field"><label for="inviteConfirmPassword">Confirm password</label><input id="inviteConfirmPassword" class="control" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
-        <p class="message error" id="staffInviteError" role="alert" hidden></p>
-        <button class="primary-button" id="staffInviteSubmit" type="submit">Create staff account</button>
-      </form>
-      <footer>© PawCare · Veterinary care portal · <a href="Admin/index.html">Administrator approvals</a></footer>
-    </section>
-  </main>
-  <script src="api-config.js?v=shared-login-20261213"></script>
-  <script src="api-client.js?v=auth-me-login-profile-20261215a"></script>
-  <script src="login.js?v=owner-role-normalization-20261215a"></script>
+  <p><a href="./pawcare-site/">Open PawCare</a></p>
 </body>
 </html>

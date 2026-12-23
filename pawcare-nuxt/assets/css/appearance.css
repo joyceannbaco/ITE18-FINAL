@@ -1,0 +1,84 @@
+/* Shared dark palette and contrast rules for every PawCare portal. */
+.pawcare-appearance-settings{display:grid;gap:12px}
+.pawcare-appearance-settings input[type=checkbox]{width:20px;height:20px;accent-color:#0f766e}
+
+body.dark-mode{
+  --ink:#e5edf6;
+  --muted:#b5c1d1;
+  --line:#344256;
+  --surface:#172335;
+  --page:#0b1220;
+  --teal-soft:#134e4a;
+  --mint:#123b38;
+  --gold:#49351e;
+  --red:#45252c;
+  --blue:#172d4a;
+  background-color:var(--page)!important;
+  color:var(--ink)!important;
+  color-scheme:dark;
+}
+
+/* Neutralize light-theme text and borders, then restore explicit dark surfaces below. */
+body.dark-mode *{
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+body.dark-mode *{background-color:transparent!important}
+
+body.dark-mode :is(.sidebar,.doctor-sidebar,.pharmacy-sidebar,.topbar,.card,.stat-card,.info-card,.profile-hero,.pet-profile-hero,.doctor-profile-hero,.doctor-profile-card,.doctor-settings-card,.portal-card,.client-card,.owner-card,.quick-action,.appointment-card,.client-account-menu,.client-notification-menu,.doctor-account-menu,.modal,.modal-content,.login-card,.auth-card,.admin-login,.pharmacy-login-card,.pharmacy-shell .page-wrap,.care-service,.settings-row,.admin-card,.pharmacy-table-card,.pharmacy-form-card,.expiry-empty,.recent-medicine-row,.doctor-recommend-form,.doctor-recommendation,.client-appointment-modal,.client-selected-date,.pharmacy-alert){
+  background-color:var(--surface)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+body.dark-mode :is(.main-area,.page-wrap,.doctor-shell,.app-shell,.pharmacy-main,.pharmacy-app,.admin-page,.admin-main,.login-screen,.login-main){
+  background-color:var(--page)!important;
+  color:var(--ink)!important;
+}
+body.dark-mode :is(input,select,textarea,.input,.select,.textarea){
+  background-color:#101b2b!important;
+  color:var(--ink)!important;
+  border-color:#46566c!important;
+}
+body.dark-mode :is(input,textarea)::placeholder{color:#b5c1d1!important;opacity:1}
+body.dark-mode :is(button,.btn,.nav-item,.quick-action,.table-wrap){border-color:var(--line)!important}
+body.dark-mode :is(.btn.primary,.primary-button,.login-submit){background-color:#0f766e!important;color:#fff!important;border-color:#0f766e!important}
+body.dark-mode :is(.nav-item:hover,.quick-action:hover,.owner-tools-dropdown .profile-view-option:hover){background-color:#223146!important}
+
+/* Calendar availability remains explicit in dark mode. */
+body.dark-mode :is(.day-cell,.booking-day).closed{background-color:#54252f!important;color:#fecaca!important;border-color:#a33b4c!important}
+body.dark-mode :is(.day-cell,.booking-day).open-day,
+body.dark-mode .booking-day.available{background-color:#123b30!important;color:#bbf7d0!important;border-color:#28644d!important}
+body.dark-mode :is(.day-cell,.booking-day).full{background-color:#49351e!important;color:#fed7aa!important;border-color:#805428!important}
+body.dark-mode :is(.day-cell,.booking-day).open-day.selected{background-color:#0f766e!important;color:#fff!important;border-color:#5eead4!important}
+body.dark-mode :is(.day-cell,.booking-day).selected{outline-color:#5eead4!important}
+body.dark-mode :is(.day-cell,.booking-day) .day-dot{background-color:#34d399!important}
+body.dark-mode :is(.day-cell,.booking-day).closed .day-dot{background-color:#fb7185!important}
+body.dark-mode :is(.day-cell,.booking-day).full .day-dot{background-color:#fbbf24!important}
+body.dark-mode .booking-legend .legend-dot.open{background-color:#34d399!important}
+body.dark-mode .booking-legend .legend-dot.closed{background-color:#fb7185!important}
+body.dark-mode .booking-legend .legend-dot.full{background-color:#fbbf24!important}
+
+/* Keep inventory rows, headings, stock controls, and quantities readable. */
+body.dark-mode :is(table,thead,tbody,tr,th,td){background-color:transparent!important;color:var(--ink)!important;border-color:#344256!important}
+body.dark-mode .pharmacy-table-card{background-color:#172335!important;color:#e5edf6!important}
+body.dark-mode .pharmacy-table th{background-color:#101b2b!important;color:#cbd5e1!important}
+body.dark-mode .pharmacy-table td,
+body.dark-mode .pharmacy-table td strong,
+body.dark-mode .stock-control strong{color:#e5edf6!important}
+body.dark-mode .pharmacy-table .medicine-cell small,
+body.dark-mode .recent-medicine-row small{color:#b5c1d1!important}
+body.dark-mode .stock-control button{background-color:#101b2b!important;color:#e5edf6!important;border-color:#46566c!important}
+
+/* Retain clear text on semantic labels and status pills. */
+body.dark-mode :is(.medicine-status,.badge,.role-chip,.method-badge){background-color:#29394d!important;color:#e5edf6!important;border-color:#46566c!important}
+body.dark-mode .medicine-status.expired{background-color:#542c35!important;color:#fecaca!important}
+body.dark-mode .medicine-status.soon{background-color:#54391f!important;color:#fed7aa!important}
+body.dark-mode .medicine-status.low{background-color:#4a3a1d!important;color:#fde68a!important}
+body.dark-mode .medicine-status.new{background-color:#1e3a5f!important;color:#bfdbfe!important}
+body.dark-mode :is(.status-select,.badge.green){background-color:#123b30!important;color:#bbf7d0!important;border-color:#28644d!important}
+body.dark-mode .status-select.waiting{background-color:#49351e!important;color:#fed7aa!important;border-color:#805428!important}
+body.dark-mode .status-select.cancelled,body.dark-mode .badge.red{background-color:#45252c!important;color:#fecaca!important;border-color:#78333c!important}
+body.dark-mode .badge.orange{background-color:#49351e!important;color:#fed7aa!important;border-color:#805428!important}
+body.dark-mode .admin-notice{background-color:#172d4a!important;color:#dbeafe!important}
+body.dark-mode .admin-notice.error,body.dark-mode :is(.login-error,.form-message,.pharmacy-login-error,.password-result.error,.doctor-settings-result.error){background-color:#45252c!important;color:#fecaca!important;border-color:#78333c!important}
+body.dark-mode .admin-notice.success{background-color:#123b30!important;color:#bbf7d0!important;border-color:#28644d!important}
