@@ -1,13 +1,10 @@
 (function (global) {
   'use strict';
 
-  const config = global.PAWCARE_CONFIG || {};
-  const baseUrl = String(config.apiBaseUrl || '').trim().replace(/\/+$/, '');
-  const prefix = ('/' + String(config.apiPrefix || '/api/v1').replace(/^\/+|\/+$/g, ''));
   const tokenKey = 'pawcare-api-access-token';
 
   function isConfigured() {
-    return Boolean(baseUrl);
+    return Boolean(global.PawCareLocal);
   }
 
   function getToken() {
@@ -57,86 +54,16 @@
     return undefined;
   }
 
-  async function request(path, options) {
-    if (!isConfigured()) {
-      throw new Error('PawCare API is not configured. Set apiBaseUrl in api-config.js.');
-    }
-
-    const normalizedPath = String(path || '').replace(/^\/+/, '');
-    const url = baseUrl + prefix + (normalizedPath ? '/' + normalizedPath : '');
-    const headers = new Headers(options && options.headers ? options.headers : {});
-    const token = options && options.anonymous ? '' : getToken();
-    if (token) headers.set('Authorization', 'Bearer ' + token);
-
-    const hasBody = options && options.body !== undefined && options.body !== null;
-    if (hasBody && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
-      headers.set('Content-Type', 'application/json');
-    }
-
-    const fetchOptions = { ...(options || {}) };
-    delete fetchOptions.anonymous;
-    const method = String(fetchOptions.method || 'GET').toUpperCase();
-    const canRetry = method === 'GET' || normalizedPath === 'auth/login';
-    const retryDelays = canRetry ? [1200, 3000] : [];
-    let response;
-    let networkFailed = false;
-    let serviceWaking = false;
-    for (let attempt = 0; ; attempt += 1) {
-      try {
-        response = await fetch(url, {
-          ...fetchOptions,
-          signal: fetchOptions.signal || AbortSignal.timeout(12000),
-          headers,
-          body: hasBody && typeof options.body !== 'string' && !(options.body instanceof FormData)
-            ? JSON.stringify(options.body)
-            : options && options.body,
-        });
-        networkFailed = false;
-        const responseType = response.headers.get('content-type') || '';
-        serviceWaking = response.ok && responseType.includes('text/html');
-      } catch (_) {
-        networkFailed = true;
-      }
-
-      const isTransientResponse = response && ([502, 503, 504].includes(response.status) || serviceWaking);
-      if ((!networkFailed && !isTransientResponse) || attempt >= retryDelays.length) break;
-      if (response && isTransientResponse) {
-        try { await response.body?.cancel(); } catch (_) {}
-      }
-      await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
-    }
-
-    if (networkFailed) {
-      throw new Error(canRetry
-        ? 'The PawCare API is waking up or temporarily unreachable. Wait a moment, then try again. If it continues, check the API URL, server status, and CORS settings.'
-        : 'Could not reach the PawCare API. Check the API URL, server status, and CORS settings.');
-    }
-    if (serviceWaking) {
-      throw new Error('The PawCare API is still starting. Wait a moment and try signing in again.');
-    }
-    if (response && [502, 503, 504].includes(response.status) && canRetry) {
-      throw new Error('The PawCare API is still starting. Wait a moment and try signing in again.');
-    }
-
-    const contentType = response.headers.get('content-type') || '';
-    const payload = contentType.includes('application/json')
-      ? await response.json().catch(() => null)
-      : await response.text().catch(() => '');
-
-    if (!response.ok) {
-      const message = Array.isArray(payload && payload.message)
-        ? payload.message.join('; ')
-        : payload && payload.message
-          ? payload.message
-          : 'API request failed (' + response.status + ').';
-      if (response.status === 401) clearToken();
-      const error = new Error(message);
-      error.status = response.status;
-      error.payload = payload;
+  async function request(path, options = {}) {
+    if (!global.PawCareLocal) throw new Error('The local demo could not start. Reload the page.');
+    try {
+      return global.PawCareLocal.request(path, {
+        ...options, token: options.anonymous ? '' : getToken()
+      });
+    } catch (error) {
+      if (error.status === 401 && !options.anonymous) clearToken();
       throw error;
     }
-
-    return payload;
   }
 
   async function login(email, password, remember) {

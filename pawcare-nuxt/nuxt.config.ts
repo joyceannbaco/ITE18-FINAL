@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   ssr: false,
 
   // The API client appends /api/v1. Override with NUXT_PUBLIC_API_BASE if needed.
-  runtimeConfig: { public: { apiBase: 'https://vet-clinic-management-system.onrender.com' } },
+  runtimeConfig: { public: { apiBase: '' } },
 
   // Port 3000 is the PawCare API (see public/legacy/api-config.js), so serve the UI on 8080.
   devServer: { port: 8080 },

@@ -1,1 +1,0 @@
-import{af as n,ag as s,ah as r,ai as u,aj as o}from"./1OZ-wchi.js";function i(e){const t=e||s();return t?.ssrContext?.head||t?.runWithContext(()=>{if(r())return u(o)})}function x(e,t={}){const a=i(t.nuxt);if(a)return n(e,{head:a,...t})}export{x as u};

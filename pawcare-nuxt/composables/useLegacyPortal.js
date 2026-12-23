@@ -22,9 +22,7 @@ export const useLegacyPortal = ({ bodyClass = '', bodyAttrs = {}, scripts = [] }
     if (window.__pawcareLegacyLoaded) { window.location.reload(); return }
     window.__pawcareLegacyLoaded = true
     window.PAWCARE_BASE = base
-    // Old portals read their API address from here; share the same setting as useApi().
-    const apiBase = useRuntimeConfig().public.apiBase
-    window.PAWCARE_CONFIG = { apiBaseUrl: apiBase || window.location.origin + base.replace(/\/$/, ''), apiPrefix: '/api/v1' }
+    window.PAWCARE_CONFIG = { mode: 'local-demo' }
 
     bodyClass.split(' ').filter(Boolean).forEach((c) => document.body.classList.add(c))
     Object.entries(bodyAttrs).forEach(([k, v]) => document.body.setAttribute(k, v))

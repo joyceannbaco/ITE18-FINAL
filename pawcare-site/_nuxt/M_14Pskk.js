@@ -1,1 +1,0 @@
-import{ak as e,M as a,n as r}from"./1OZ-wchi.js";const u=e(t=>{if(!a().isAuthenticated){if(t.meta.portal==="client")try{if(sessionStorage.getItem("pawcare-client-login-handoff"))return}catch{}return r({path:"/",query:{portal:t.meta.portal}},{replace:!0})}});export{u as default};
